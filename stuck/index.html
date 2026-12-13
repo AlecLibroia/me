@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Progress Troubleshooter | Alec Libroia</title>
+<meta name="description" content="A free gym progress troubleshooter: a 13-question tap-through quiz on training, tracking, recovery and food that gives a score out of 100, area bars, the biggest leak holding progress back and what each gap costs. It shows where the gap is rather than a full plan, then offers 1:1 coaching through an Instagram DM. Dark, premium fitness-app look with white type and one red accent, like a plateau checker or lifting audit scorecard.">
+<meta property="og:title" content="Gym Progress Troubleshooter">
+<meta property="og:description" content="A free gym progress troubleshooter: a 13-question tap-through quiz on training, tracking, recovery and food that gives a score out of 100, area bars, the biggest leak holding progress back and what each gap costs. It shows where the gap is rather than a full plan, then offers 1:1 coaching through an Instagram DM. Dark, premium fitness-app look with white type and one red accent, like a plateau checker or lifting audit scorecard.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0c;--s1:#141416;--s2:#1d1d20;--line:#2a2a2f;--ink:#f4f4f2;--mute:#9d9da4;--soft:#c9c9cd;--acc:#e8412c;--acct:#ff6a55;--ok:#46c37b;--mid:#f2b33d;--disp:"Inter Tight","Helvetica Neue",Arial,sans-serif;--text:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance;margin:0}
+p{margin:0 0 14px}
+.band{padding:clamp(28px,5vw,72px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--s2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#d4351f}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acct);outline-offset:3px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,18px);height:60px;background:rgba(11,11,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:800 18px/1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+.navr{display:flex;gap:8px}
+</style>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="../">Alec Libroia</a>
+  <span class="navr"><button class="btn edbtn" id="edbtn" type="button" hidden>Edit text</button><a class="btn" href="https://ig.me/m/libroialiftscoaching">DM me</a></span>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"intro card" "gets card";gap:20px 64px;align-items:start}
+.intro{grid-area:intro;padding-top:clamp(0px,2vw,24px)}
+.intro h1{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin-bottom:18px}
+.intro h1 .m{color:var(--mute)}
+.intro p{font-size:18px;color:var(--soft);max-width:44ch;margin:0}
+.gets{grid-area:gets;list-style:none;margin:0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.gets li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:var(--soft);font-size:15.5px}
+.gets b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--s2);color:var(--acct);font:700 13px/1 var(--disp)}
+.qcard{grid-area:card;position:sticky;top:84px;scroll-margin-top:72px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--mute);font-weight:600}
+.qtop span:last-child{font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:var(--s2);margin:10px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .3s}
+.qcard h2{font-size:clamp(25px,2.8vw,32px);letter-spacing:-.025em;margin-bottom:6px}
+.qhint{font-size:15px;color:var(--mute);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:58px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:500 16.5px/1.35 var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #4a4a52;transition:border-color .15s,box-shadow .15s}
+.opt:hover{border-color:#44444b}
+.opt[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--s2))}
+.opt[aria-pressed=true]::before{border-color:var(--acc);box-shadow:inset 0 0 0 4px var(--s2),inset 0 0 0 10px var(--acc)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;min-height:44px}
+.link{background:none;border:0;color:var(--mute);font:600 15px var(--text);cursor:pointer;padding:10px 0;min-height:44px}
+.link:hover{color:var(--ink)}
+.qnav small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "card" "gets";gap:22px}.qcard{position:static}.intro p{font-size:17px}}
+</style>
+<main id="top">
+<section class="band" id="quiz">
+  <div class="wrap hero">
+    <div class="intro">
+      <h1><span data-k="h1a">Stuck on every lift?</span> <span class="m" data-k="h1b">That's not normal.</span></h1>
+      <p data-k="intro">This is going to sound like a hot take, but it's not. A lot of people think being stuck for months is normal. That's complete bullshit. Something's off, you just don't know what yet. 13 quick taps and I'll show you. No email.</p>
+    </div>
+    <div class="card qcard" id="qcard" aria-live="polite">
+      <div class="qtop"><span id="qarea">Start here</span><span id="qcount">0 of 13</span></div>
+      <div class="bar"><i id="qbar"></i></div>
+      <h2 id="qtext">Be honest. What's going on?</h2>
+      <p class="qhint" id="qhint">Pick the one that sounds most like you.</p>
+      <div class="opts" id="opts">
+        <button class="opt" type="button" aria-pressed="false">My lifts stopped going up</button>
+        <button class="opt" type="button" aria-pressed="false">My lifts go up but I still look the same</button>
+        <button class="opt" type="button" aria-pressed="false">Nothing's moving. Lifts or mirror</button>
+        <button class="opt" type="button" aria-pressed="false">I'm newer and don't know if it's working</button>
+      </div>
+      <div class="qnav"><button class="link" type="button" id="back" hidden>Back</button><small id="qnote">About 2 minutes</small></div>
+    </div>
+    <ul class="gets">
+      <li><b>1</b><span data-k="get1">A score out of 100 for your training, tracking, recovery and food</span></li>
+      <li><b>2</b><span data-k="get2">The one thing I'd fix first if you were my client</span></li>
+      <li><b>3</b><span data-k="get3">What you're already doing right, so you don't mess with it</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+#results{padding-top:clamp(28px,4vw,56px)}
+.rhead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;align-items:end;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font:800 clamp(88px,12vw,148px)/.85 var(--disp);letter-spacing:-.05em}
+.score span{font:700 22px var(--disp);color:var(--mute)}
+.tier{display:inline-block;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--s2)}
+.rhead h2{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.035em;margin-bottom:12px}
+.rhead p{font-size:18px;color:var(--soft);margin:0;max-width:56ch}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+.area{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px}
+.area div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px;font-weight:600}
+.area div span{font:800 22px var(--disp);letter-spacing:-.02em}
+.area i{display:block;height:6px;border-radius:9px;background:var(--s2);margin-top:12px;overflow:hidden}
+.area i u{display:block;height:100%;border-radius:9px}
+.area small{display:block;margin-top:10px;font-size:13px;color:var(--mute);line-height:1.35}
+@media(max-width:860px){.rhead{grid-template-columns:minmax(0,1fr)}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="results" hidden>
+  <div class="wrap">
+    <div class="rhead">
+      <div>
+        <div class="score"><b id="rscore">0</b><span>/ 100</span></div>
+        <span class="tier" id="rtier"></span>
+      </div>
+      <div>
+        <h2 id="rtitle"></h2>
+        <p id="rsub"></p>
+      </div>
+    </div>
+    <div class="areas" id="rareas"></div>
+
+<style>
+.sec{margin-top:clamp(40px,5vw,64px)}
+.sec>h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;margin-bottom:8px}
+.sec>p{color:var(--mute);margin-bottom:20px;max-width:62ch}
+.leak{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.leak h4{font:700 21px/1.2 var(--disp);letter-spacing:-.015em;margin:0 0 14px}
+.gap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.gap div{background:var(--bg);padding:12px 14px;font-size:15px;font-weight:600;line-height:1.35}
+.gap span{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.gap div:first-child{color:var(--acct)}
+.leak p{color:var(--soft);font-size:15.5px;margin:0}
+.leak.top{border-color:var(--acc);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 10%,var(--s1)),var(--s1) 60%)}
+.leak.top h4{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em}
+.leak.top p{font-size:17px;max-width:64ch}
+.lock{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.lock svg{flex:none}
+.leaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.leaks .leak.mid{border-left:3px solid var(--mid)}
+.leaks .leak.bad{border-left:3px solid var(--acc)}
+.morebtn{margin-top:12px;width:100%}
+.good{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.good li{padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ink);font-size:14.5px;font-weight:500}
+.winsgrid{columns:3 240px;column-gap:14px}
+.winsmore{display:flex;margin:4px auto 0;min-width:min(100%,320px)}
+.win{break-inside:avoid;margin:0 0 14px;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.win img{display:block;width:100%;height:auto}
+.win figcaption{padding:14px 16px;font-size:15.5px;color:var(--ink)}
+@media(max-width:860px){.leaks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gap{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="sec" id="rtopwrap">
+      <h3 data-k="topH">Your biggest leak</h3>
+      <p data-k="topP">If you were my client, this is what I'd fix first.</p>
+      <div id="rtop"></div>
+    </div>
+    <div class="sec" id="rmorewrap">
+      <h3 data-k="moreH">Other leaks</h3>
+      <p data-k="moreP">Smaller, but they stack up. Red is costing you the most.</p>
+      <div class="leaks" id="rmore"></div>
+      <button class="btn morebtn" type="button" id="rmorebtn" hidden></button>
+    </div>
+    <div class="sec" id="rgoodwrap">
+      <h3 data-k="goodH">What you're already doing right</h3>
+      <p data-k="goodP">Keep doing these. Don't fuck with them.</p>
+      <ul class="good" id="rgood"></ul>
+    </div>
+    <div class="sec" id="winswrap" hidden>
+      <h3 data-k="winsH">What it looks like when the leak's fixed</h3>
+      <p data-k="winsP">Straight from my DMs. Names blurred.</p>
+      <div class="winsgrid" id="winsgrid"></div>
+      <button class="btn winsmore" type="button" id="winsmore" hidden></button>
+    </div>
+
+<style>
+.cta{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:center;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.cta h3{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin-bottom:14px}
+.cta p{color:var(--soft);font-size:17px}
+.cta ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.cta li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--ink);font-size:15.5px;font-weight:500}
+.cta li::before{content:"";width:8px;height:8px;margin:8px 0 0 6px;border-radius:50%;background:var(--acc)}
+.acts{display:grid;gap:10px}
+.acts .btn{width:100%;white-space:normal;text-align:center;line-height:1.2;padding:12px 18px}
+.msg{min-height:1.4em;margin:2px 0 0;font-size:14px;color:var(--acct)}
+.fine{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="card cta">
+      <div>
+        <h3 data-k="ctaH">So now you know what's off.</h3>
+        <p data-k="ctaP">Knowing what's wrong and fixing it are two different things. Most people know they don't know something. They just don't know what. That's what I do 1:1, and I'm not just barking orders at you. I've never liked the "do it because I said so" bullshit. Every change comes with the why, so you can eventually run this yourself and take your shirt off without thinking twice.</p>
+        <ul>
+          <li data-k="cta1">A program built around your gym and your schedule</li>
+          <li data-k="cta2">Macros set for your goal, with meals you actually like</li>
+          <li data-k="cta3">Form videos reviewed, so I can tell you when you're stopping short</li>
+          <li data-k="cta4">Weekly check-ins so the leak stays fixed</li>
+        </ul>
+      </div>
+      <div class="acts">
+        <a class="btn pri" id="send" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener" data-k="sendBtn">Send me your results</a>
+        <button class="btn" type="button" id="copy" data-k="copyBtn">Copy my results</button>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="fine" data-k="fine">Send it over and I'll tell you which leak I'd fix first. It starts with STUCK so I know it came from here.</p>
+        <button class="link" type="button" id="redo" data-k="redo">Take it again</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{color:var(--ink)}
+</style>
+<footer><div class="wrap"><span>Alec Libroia Coaching</span><span data-k="foot">This shows you where the gap is. Not medical advice, not a full plan.</span><a href="https://ig.me/m/libroialiftscoaching">@libroialiftscoaching</a></div></footer>
+
+<style>
+.nav .edbtn{border-color:var(--acc)}
+.ed{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.edh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--s1)}
+.edh b{font:800 20px var(--disp);letter-spacing:-.02em;margin-right:auto}
+.edh .btn{min-height:44px;padding:0 18px}
+.edm{flex-basis:100%;order:3;font-size:14px;color:var(--acct);min-height:1.2em}
+.edb{flex:1;overflow:auto;padding:8px max(4vw,16px) 48px}
+.edb>*{max-width:760px;margin-left:auto;margin-right:auto}
+.eds{padding:22px 0;border-bottom:1px solid var(--line)}
+.eds h3{font-size:22px;margin-bottom:14px}
+.eds h3 small{font:500 14px var(--text);color:var(--mute);margin-left:8px;letter-spacing:0}
+.edf{display:grid;gap:6px;margin-bottom:12px}
+.edf span{font-size:13px;font-weight:600;color:var(--mute)}
+.edf textarea{width:100%;resize:none;overflow:hidden;min-height:46px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:16px/1.45 var(--text)}
+.edf textarea:focus{outline:2px solid var(--acct);outline-offset:1px}
+.edo{border-left:3px solid var(--line);padding:4px 0 2px 14px;margin:14px 0}
+.edo.g{border-color:var(--ok)}.edo.y{border-color:var(--mid)}.edo.r{border-color:var(--acc)}
+</style>
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-label="Edit text" hidden>
+  <div class="edh"><b>Edit text</b><button class="btn" type="button" id="edx">Cancel</button><button class="btn pri" type="button" id="eds">Save</button><span class="edm" id="edm" role="status"></span></div>
+  <div class="edb" id="edb"></div>
+</div>
+<script type="application/json" id="gtcopy" data-gt>{"page":{"h1a":"Stuck on every lift?","h1b":"That's not normal.","intro":"This is going to sound like a hot take, but it's not. A lot of people think being stuck for months is normal. That's complete bullshit. Something's off, you just don't know what yet. 13 quick taps and I'll show you. No email.","get1":"A score out of 100 for your training, tracking, recovery and food","get2":"The one thing I'd fix first if you were my client","get3":"What you're already doing right, so you don't mess with it","sitTitle":"Be honest. What's going on?","sitHint":"Pick the one that sounds most like you.","hint":"Pick the closest one.","tier1":"Dialed in","tier2":"Leaking progress","tier3":"Spinning your wheels","rsubTail":"That doesn't mean you don't want it bad enough. It means you're putting the work in and some of it isn't paying off.","rsubNone":"No big leaks. If you're still stuck, it's in the details: your form, your exact numbers, how you're progressing. That's stuff I'd need to see your videos for.","topH":"Your biggest leak","topP":"If you were my client, this is what I'd fix first.","labNow":"Where you are","labNeed":"Where you should be","lock":"Knowing it's a problem is half of it. How to actually fix it for your body, your gym and your schedule is what I do with clients.","moreH":"Other leaks","moreP":"Smaller, but they stack up. Red is costing you the most.","goodH":"What you're already doing right","goodP":"Keep doing these. Don't fuck with them.","ctaH":"So now you know what's off.","ctaP":"Knowing what's wrong and fixing it are two different things. Most people know they don't know something. They just don't know what. That's what I do 1:1, and I'm not just barking orders at you. I've never liked the \"do it because I said so\" bullshit. Every change comes with the why, so you can eventually run this yourself and take your shirt off without thinking twice.","cta1":"A program built around your gym and your schedule","cta2":"Macros set for your goal, with meals you actually like","cta3":"Form videos reviewed, so I can tell you when you're stopping short","cta4":"Weekly check-ins so the leak stays fixed","sendBtn":"Send me your results","copyBtn":"Copy my results","fine":"Send it over and I'll tell you which leak I'd fix first. It starts with STUCK so I know it came from here.","redo":"Take it again","foot":"This shows you where the gap is. Not medical advice, not a full plan.","winsH":"What it looks like when the leak's fixed","winsP":"Straight from my DMs. Names blurred."},"areas":{"gym":{"name":"In the gym","note":"Program, effort, sets"},"track":{"name":"Tracking","note":"Logging and checking"},"rec":{"name":"Recovery","note":"Sleep, showing up, steps"},"fuel":{"name":"Fuel","note":"Protein, target, pre-lift"}},"sit":[{"t":"My lifts stopped going up","h":"Your lifts stalled. Here's why."},{"t":"My lifts go up but I still look the same","h":"Lifts going up, mirror not changing. Here's the gap."},{"t":"Nothing's moving. Lifts or mirror","h":"Nothing's moving. Here's what's off."},{"t":"I'm newer and don't know if it's working","h":"Here's what's slowing your start down."}],"q":[{"id":"prog","a":"gym","q":"How often do you switch up your program?","h":"I used to do this constantly. Every new study, I'd change some shit.","o":[{"t":"Every few weeks. I see something new and switch","s":0,"k":"Program hopping","now":"New program every few weeks","need":"One program you stick with long enough to actually beat it","why":"Every time you switch, the first couple weeks feel amazing. That's mostly you getting better at the movements, not growing. Switch again and you're back to square one. It's not the program you pick, it's how long you stick with it. So pick something you actually fucking enjoy."},{"t":"Every month or two","s":1,"k":"Switching right when it starts working","now":"New program every month or two","need":"Same program until you actually stop progressing","why":"A month or two in is right when the easy gains run out and the real growth starts. Switching there means you never get to the good part."},{"t":"Same program for 3+ months","s":2,"g":"Sticking to one program"},{"t":"No program. I figure it out when I get there","s":0,"k":"Winging it","now":"Making it up every session","need":"A set program you run and beat week to week","why":"If the workout's different every time, nothing gets repeated enough to progress. You're getting a pump, not getting better at shit."}]},{"id":"eff","a":"gym","q":"On your last set, how many more clean reps could you have done?","h":"Most people think they go to failure. Most people don't.","o":[{"t":"Zero. I go to failure with good form","s":2,"g":"Training to failure"},{"t":"Maybe 2 or 3","s":1,"k":"Stopping short","now":"Leaving 2 to 3 reps in the tank","need":"Zero reps left. Failure, with good form","why":"This is the main thing I see on client videos. People squint a little, go \"ah,\" and rack it. Bro, you had like another three in you. You've got to actually push yourself. Those last reps are the ones that actually grow you."},{"t":"4 or more","s":0,"k":"Sets that never get hard","now":"Stopping with 4+ reps left","need":"Zero reps left. Failure, with good form","why":"If you could've done 4 more, that was a warm-up. You can be in the gym 5 days a week like this and still not grow, because none of your sets got hard enough to matter."},{"t":"No clue. I stop when I hit the number","s":0,"k":"Training to a number","now":"Stopping when you hit the rep count","need":"Stopping when you can't do another clean rep","why":"10 reps means nothing if you had 15 in you. The number is just a target. The effort is what grows you."}]},{"id":"sets","a":"gym","q":"How many sets do you do per exercise?","h":"More is not better. I learned that one the hard way.","o":[{"t":"1 to 2, all to failure","s":2,"g":"Hard sets, no junk"},{"t":"3","s":1,"k":"That third set","now":"3 sets per exercise","need":"2 hard sets that all count","why":"3 sets can work if every one is hard. For most people the third set is just a tired copy of the first one. More fatigue, not more growth."},{"t":"4 or more","s":0,"k":"Junk volume","now":"4+ sets on everything","need":"2 hard sets that all count","why":"When I started I did 4 sets of 12 to failure on everything. Sets 3 and 4 weren't pushing the needle for shit. They just made me tired for the next exercise and the next session."},{"t":"Depends on the day","s":1,"k":"Random sets","now":"Sets change every session","need":"Same sets every time, so you can track it","why":"If the sets change every time, you can't compare this week to last week. You can't progress what you can't repeat."}]},{"id":"same","a":"gym","q":"Do you do the same exercises in the same order every week?","h":"Sounds boring. It's how you actually track progress.","o":[{"t":"Yes. Same exercises, same order","s":2,"g":"Same exercises, same order"},{"t":"Mostly. I swap if something's taken","s":1,"k":"Swapping machines","now":"Swapping whenever a machine's taken","need":"Same machines, same order, so your numbers mean something","why":"Every machine feels different, so your numbers kind of reset when you switch. Sometimes you can't help it. If it's every week though, you're always starting over."},{"t":"No. Different stuff or a different order most days","s":0,"k":"Out of order","now":"Different exercises or order every session","need":"Same machines, same order, so your numbers mean something","why":"Do pec deck first one day and last the next, and you'll get way less reps the second time. Now you can't tell if you got stronger or just more tired, and you're fucking yourself in the long run. Pick simple stuff you can progress on and do it in order every time."}]},{"id":"log","a":"track","q":"Do you write down your weights and reps?","h":"I track every set in a spreadsheet. Nerdy, but it works.","o":[{"t":"Every set, every session","s":2,"g":"Logging every set"},{"t":"Some, like the big lifts","s":1,"k":"Half tracking","now":"Logging some lifts","need":"Every set written down","why":"The lifts you don't log are the ones that quietly stay the same for months. If it's worth doing, it's worth knowing if it went up."},{"t":"No, I go off memory","s":0,"k":"Going off memory","now":"Not writing anything down","need":"Every set logged so you know what to beat","why":"You can't beat last week if you don't know what last week was. A lot of the plateaus I see are just people lifting the same weight for months without noticing."}]},{"id":"trend","a":"track","q":"Compared to 2 months ago, are your weights or reps up on the same exercises?","h":"You should be progressing most weeks. Not every lift, but most.","o":[{"t":"Up on most of them","s":2,"g":"Lifts going up"},{"t":"Up on some, stuck on others","s":1,"k":"Some lifts stuck","now":"Some lifts stuck","need":"Reps or weight going up on most lifts, most weeks","why":"Stuck on something hard like lat pulldowns? Fine, that happens. Stuck on curls or leg extensions? Then something's off, and it's usually not the exercise."},{"t":"Stuck on pretty much everything","s":0,"k":"Stuck on everything","now":"Stuck on almost every lift","need":"Reps or weight going up on most lifts, most weeks","why":"Being stuck on everything is not normal, I don't care what anyone tells you. I used to think it was too. It's almost always something outside the gym: your sleep, your food, or too much cardio."},{"t":"No idea. I've switched too much to tell","s":0,"k":"No way to tell","now":"Can't compare to 2 months ago","need":"Same lifts, logged, so you can actually see it","why":"If you can't answer this, you have no idea if anything's working. Everything else depends on this one."}]},{"id":"check","a":"track","q":"How do you check if it's working?","o":[{"t":"Weekly progress pics and morning weigh-ins","s":2,"g":"Weekly check-ins"},{"t":"The mirror and how I feel","s":1,"k":"Mirror check only","now":"Judging off the mirror","need":"Weekly pics and a weigh-in trend","why":"You see yourself every day, so you don't notice slow change. I've had a client who didn't think he'd made any progress until I put his pics side by side."},{"t":"I don't really check","s":0,"k":"Not checking","now":"Not measuring anything","need":"Weekly pics and a weigh-in trend","why":"Without pics or weigh-ins you can't tell a slow month from a program that doesn't work. So you either quit something that was working or stick with something that isn't."}]},{"id":"sleep","a":"rec","q":"How much do you sleep on a normal night?","o":[{"t":"7+ hours","s":2,"g":"Getting your sleep"},{"t":"6 to 7","s":1,"k":"A little short on sleep","now":"6 to 7 hours","need":"7+ hours, around the same time every night","why":"The gym is the signal. Sleep is when you actually recover from it. An hour short every night adds up, and it shows up on your last set."},{"t":"Under 6","s":0,"k":"Short on sleep","now":"Under 6 hours","need":"7+ hours, around the same time every night","why":"If you're not sleeping, yeah, you're not going to progress. It's that simple. Weaker sessions, hungrier, slower recovery."},{"t":"All over the place","s":1,"k":"Sleep all over the place","now":"Different every night","need":"7+ hours, around the same time every night","why":"Bedtime matters too, not just hours. 5 hours one night and 9 the next is hard to recover on."}]},{"id":"plan","a":"rec","q":"Last month, how many of your planned workouts did you actually hit?","h":"Be honest. I'm gonna find out anyway.","o":[{"t":"All or almost all","s":2,"g":"Showing up"},{"t":"About 3 out of 4","s":1,"k":"Missing sessions","now":"Missing about 1 in 4","need":"Hitting basically every planned session","why":"Miss one a week and your 4-day split turns into a 3-day split that doesn't line up. You get out what you put in."},{"t":"Half or less","s":0,"k":"Half the program","now":"Hitting half your sessions","need":"A schedule you can actually hit, start to finish","why":"A program you do half the time isn't the program. Usually that means it doesn't fit your schedule, not that you don't want it bad enough."},{"t":"I don't plan them. I go when I can","s":0,"k":"Going when you can","now":"No set gym days","need":"Set days you actually hit","why":"\"When I can\" turns into twice a week real fast, then once. Set days make it automatic."}]},{"id":"move","a":"rec","q":"How much do you move outside the gym?","h":"Steps count way more than most people think.","o":[{"t":"10K+ steps a day","s":2,"g":"Getting your steps"},{"t":"Around 5K to 10K","s":1,"k":"Low steps","now":"5K to 10K steps a day","need":"10K steps a day, minimum","why":"10K a day is non-negotiable for my clients. Low steps is one of the biggest reasons the mirror doesn't change even when your lifts go up."},{"t":"Under 5K. Mostly sitting","s":0,"k":"Mostly sitting","now":"Under 5K steps a day","need":"10K steps a day, minimum","why":"Most of your day isn't in the gym. If it's mostly sitting, one hour of lifting can't make up for it, especially if you're trying to lose fat."},{"t":"A lot of hard cardio on top of lifting","s":1,"k":"Too much cardio","now":"Lots of hard cardio","need":"Cardio that doesn't wreck your lifting","why":"If you're getting gassed from cardio, yeah, you're not going to progress in the gym. It pulls from the same recovery your lifting needs."}]},{"id":"protein","a":"fuel","q":"Do you know how much protein you eat a day?","o":[{"t":"Yes. I track it and hit it","s":2,"g":"Hitting your protein"},{"t":"Roughly. I try to get a lot","s":1,"k":"Guessing your protein","now":"Guessing your protein","need":"A daily number you actually hit","why":"Most people who guess are way under, especially on busy days. You can't build muscle off protein you thought you ate."},{"t":"No idea","s":0,"k":"No idea on protein","now":"Not tracking protein","need":"A daily number you actually hit","why":"If you're not hitting your protein, yeah, you're not going to progress. And if you don't know your number, you're probably not hitting it."}]},{"id":"target","a":"fuel","q":"Are you eating to lose fat, stay the same, or build?","o":[{"t":"I know my goal and track calories for it","s":2,"g":"Eating for your goal"},{"t":"I eat clean but don't track","s":1,"k":"Eating clean, not tracking","now":"Eating clean but not tracking","need":"Calories set for your actual goal","why":"Clean food can still be too much or too little. Without a number you end up maintaining by accident. Not enough to build, not little enough to lean out. That's exactly how you end up stronger but looking the same."},{"t":"I just eat","s":0,"k":"No goal for your food","now":"Eating whatever","need":"Calories set for your actual goal","why":"Your food decides if you build, lose, or stay the same. If you're not tracking, you get whatever your week happens to add up to, and the mirror shows it."}]},{"id":"pre","a":"fuel","q":"What do you eat before you train?","o":[{"t":"A meal or some carbs 1 to 2 hours before","s":2,"g":"Fueling before you lift"},{"t":"Depends. Sometimes nothing","s":1,"k":"Hit or miss fuel","now":"Sometimes lifting on empty","need":"Carbs in you before every session","why":"Your best and worst sessions probably line up with whether you ate. That's a lot of swing in the numbers you're trying to beat."},{"t":"Nothing. I train fasted","s":0,"k":"Training fasted","now":"Lifting on an empty stomach","need":"Carbs in you before every session","why":"Training fasted, you usually run out of gas halfway through. Your last sets, the ones that matter most, get the least."}]}],"wins":[{"img":"../img/IMG_8601.jpg","cap":"Thought he was at failure. Had 3 more reps.","who":""},{"img":"../img/IMG_7360.jpg","cap":"Insane differences vs anyone he worked with before.","who":""},{"img":"../img/IMG_8604.jpg","cap":"Almost 3 months in.","who":""},{"img":"../img/IMG_6857.jpg","cap":"Noticeable progress in a month.","who":""},{"img":"../img/copy_07D5E5F2.jpg","cap":"Back progress, in his own words.","who":""},{"img":"../img/IMG_8141.jpg","cap":"Form check showed he had more in him.","who":""},{"img":"../img/copy_1EE5BFE1.jpg","cap":"Front and back, before and after.","who":""},{"img":"../img/copy_7EDD9CED.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_B4292137.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_EE367695.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_DFBB8C02.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_B3812ECC.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_AC6C0732.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_37B384B3.jpg","cap":"Back and front, before and after.","who":""},{"img":"../img/older_front.jpg","cap":"Same client, earlier check-in on the left. Front.","who":""},{"img":"../img/older_side.jpg","cap":"Same client, earlier check-in on the left. Side.","who":""},{"img":"../img/older_back.jpg","cap":"Same client, earlier check-in on the left. Back.","who":""},{"img":"../img/older_other_side.jpg","cap":"Same client, earlier check-in on the left. Other side.","who":""},{"img":"../img/IMG_6833.jpg","cap":"Almost 40 lb down.","who":""},{"img":"../img/IMG_6835.jpg","cap":"Most talented trainer he has had, by far.","who":""},{"img":"../img/IMG_7351.jpg","cap":"Stronger and happier with how he looks.","who":""},{"img":"../img/IMG_6834.jpg","cap":"More confident in the gym.","who":""},{"img":"../img/IMG_8584.jpg","cap":"Progress pic, and what he had to say about it.","who":""},{"img":"../img/IMG_8592.jpg","cap":"Loving the new split.","who":""},{"img":"../img/IMG_8603.jpg","cap":"Feels like a different person.","who":""},{"img":"../img/IMG_8606.jpg","cap":"Feeling better ever since the program.","who":""},{"img":"../img/IMG_8602.jpg","cap":"Hitting his macros. Waist tighter in 2 weeks.","who":""},{"img":"../img/IMG_8605.jpg","cap":"Down to 180.4 and looking athletic, not skinny.","who":""},{"img":"../img/IMG_8597.jpg","cap":"205 for 5 on bench.","who":""},{"img":"../img/IMG_8598.jpg","cap":"Carbs and pre-workout timed right. Ripping it.","who":""},{"img":"../img/IMG_8599.jpg","cap":"Little differences after one week.","who":""},{"img":"../img/IMG_8591.jpg","cap":"Already moved his weights up from last week.","who":""},{"img":"../img/IMG_8344.jpg","cap":"2 heavy sets. Pump everywhere.","who":""},{"img":"../img/IMG_8345.jpg","cap":"Already seeing the difference in the mirror.","who":""},{"img":"../img/IMG_8352.jpg","cap":"Eating an hour before the gym. Way stronger.","who":""},{"img":"../img/IMG_8335.jpg","cap":"Eating dialed. Doesn't feel dead in the gym.","who":""},{"img":"../img/IMG_8149.jpg","cap":"Getting a little bigger.","who":""},{"img":"../img/IMG_8174.jpg","cap":"Happy with the progress so far.","who":""},{"img":"../img/IMG_8594.jpg","cap":"Dips, incline and flat in one day was too much. Now he knows why.","who":""},{"img":"../img/IMG_8595.jpg","cap":"That breakdown blew his mind.","who":""},{"img":"../img/IMG_8593.jpg","cap":"Squat stance fix.","who":""},{"img":"../img/IMG_8596.jpg","cap":"Deeper on shoulder press. He sees the difference.","who":""},{"img":"../img/IMG_8607.jpg","cap":"Lat pulldown form fix.","who":""},{"img":"../img/IMG_8231.jpg","cap":"The specifics matter.","who":""},{"img":"../img/IMG_8503.jpg","cap":"Legs pumped like never before.","who":""}]}</script>
+<script data-gt>
+{
+const KEY='gt-v1';
+const C=JSON.parse(document.getElementById('gtcopy').textContent);
+const P=C.page,SIT=C.sit,Q=C.q,AREAS=C.areas,AK=Object.keys(C.areas);
+const ORDER=['prog','log','eff','trend','target','sleep','plan','protein','sets','same','move','check','pre'];
+const N=Q.length;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('[data-k]').forEach(el=>{const v=P[el.dataset.k];if(typeof v==='string')el.textContent=v});
+{const w=(Array.isArray(C.wins)?C.wins:[]).filter(x=>x&&typeof x.img==='string'&&(x.img.startsWith('/_blob/')||x.img.startsWith('https://')||x.img.startsWith('../img/')));
+ let all=false;const mb=$('winsmore');
+ const draw=()=>{const show=all||w.length<=8?w:w.slice(0,6);
+  $('winsgrid').innerHTML=show.map(x=>'<figure class="win"><img src="'+esc(x.img)+'" alt="'+esc(x.cap||'Client win')+'" loading="lazy">'+(x.cap?'<figcaption>'+esc(x.cap)+'</figcaption>':'')+'</figure>').join('');
+  $('winsgrid').querySelectorAll('.win img').forEach(im=>im.addEventListener('error',()=>{const f=im.closest('.win');if(f)f.remove()}));
+  mb.hidden=show.length===w.length;mb.textContent='See all '+w.length+' client wins'};
+ if(w.length){draw();$('winswrap').hidden=false;mb.addEventListener('click',()=>{all=true;draw()})}}
+
+let st={sit:null,ans:{},step:0};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'&&v.ans){st={sit:Number.isInteger(v.sit)?v.sit:null,ans:v.ans,step:Math.min(Math.max(v.step|0,0),N+1)}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+function renderQ(){
+  const i=st.step;
+  const isSit=i===0;
+  const q=isSit?null:Q[i-1];
+  $('qarea').textContent=isSit?'Start here':AREAS[q.a].name;
+  $('qcount').textContent=(isSit?0:i)+' of '+N;
+  $('qbar').style.width=(isSit?0:i/N*100)+'%';
+  $('qtext').textContent=isSit?P.sitTitle:q.q;
+  $('qhint').textContent=isSit?P.sitHint:(q.h||P.hint);
+  const picked=isSit?st.sit:st.ans[q.id];
+  const list=isSit?SIT:q.o;
+  $('opts').innerHTML=list.map((o,j)=>'<button class="opt" type="button" data-j="'+j+'" aria-pressed="'+(picked===j)+'">'+esc(o.t)+'</button>').join('');
+  $('back').hidden=isSit;
+  $('qnote').textContent=isSit?'About 2 minutes':(N-i===0?'Last one':(N-i)+' to go');
+}
+
+function pick(j){
+  if(st.step===0)st.sit=j;else st.ans[Q[st.step-1].id]=j;
+  [...$('opts').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+  st.step++;save();
+  setTimeout(()=>{if(st.step>N)showResults();else{renderQ();focusCard()}},170);
+}
+function focusCard(){
+  const c=$('qcard');const r=c.getBoundingClientRect();
+  if(window.innerWidth<900?Math.abs(r.top-72)>8:(r.top<60||r.top>window.innerHeight*.5))c.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function calc(){
+  let tot=0;const ar={};AK.forEach(k=>ar[k]={p:0,m:0});
+  const leaks=[],good=[];
+  Q.forEach(q=>{const j=st.ans[q.id];const o=q.o[j];if(!o)return;tot+=o.s;ar[q.a].p+=o.s;ar[q.a].m+=2;
+    if(o.s<2)leaks.push(Object.assign({id:q.id,a:q.a,said:o.t},o));else good.push(o.g)});
+  leaks.sort((x,y)=>x.s-y.s||ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
+  return{score:Math.round(tot/(N*2)*100),ar,leaks,good};
+}
+const col=p=>p>=80?'var(--ok)':p>=50?'var(--mid)':'var(--acc)';
+const lockSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+
+function leakHtml(l,top){
+  return '<article class="leak '+(top?'top':(l.s===0?'bad':'mid'))+'"><h4>'+esc(l.k)+'</h4>'+
+    '<div class="gap"><div><span>'+esc(P.labNow)+'</span>'+esc(l.now)+'</div><div><span>'+esc(P.labNeed)+'</span>'+esc(l.need)+'</div></div>'+
+    '<p>'+esc(l.why)+'</p>'+
+    (top?'<div class="lock">'+lockSvg+'<span>'+esc(P.lock)+'</span></div>':'')+'</article>';
+}
+
+function showResults(){
+  const r=calc();
+  $('quiz').hidden=true;$('results').hidden=false;
+  $('rscore').textContent=r.score;
+  const t=$('rtier');t.textContent=r.score>=85?P.tier1:r.score>=60?P.tier2:P.tier3;t.style.color=col(r.score);
+  const s=SIT[st.sit]||SIT[2];
+  $('rtitle').textContent=s.h;
+  const nBad=r.leaks.filter(l=>l.s===0).length,nMid=r.leaks.length-nBad;
+  $('rsub').textContent=r.leaks.length?
+    "You've got "+(nBad?nBad+' big leak'+(nBad>1?'s':''):'')+(nBad&&nMid?' and ':'')+(nMid?nMid+' smaller one'+(nMid>1?'s':''):'')+'. '+P.rsubTail:P.rsubNone;
+  $('rareas').innerHTML=AK.map(k=>{const a=r.ar[k];const p=a.m?Math.round(a.p/a.m*100):0;
+    return '<div class="area"><div>'+esc(AREAS[k].name)+'<span style="color:'+col(p)+'">'+p+'%</span></div><i><u style="width:'+Math.max(p,3)+'%;background:'+col(p)+'"></u></i><small>'+esc(AREAS[k].note)+'</small></div>'}).join('');
+  $('rtopwrap').hidden=!r.leaks.length;
+  $('rtop').innerHTML=r.leaks.length?leakHtml(r.leaks[0],true):'';
+  const more=r.leaks.slice(1);
+  $('rmorewrap').hidden=!more.length;
+  $('rmore').innerHTML=more.map((l,i)=>leakHtml(l,false).replace('<article','<article'+(i>=4?' hidden':''))).join('');
+  const mb=$('rmorebtn');mb.hidden=more.length<=4;mb.textContent='Show '+(more.length-4)+' more';
+  $('rgoodwrap').hidden=!r.good.length;
+  $('rgood').innerHTML=r.good.map(g=>'<li>'+esc(g)+'</li>').join('');
+  $('msg').textContent='';
+  window.scrollTo(0,0);
+}
+
+function resultText(){
+  const r=calc();const s=SIT[st.sit];
+  const lines=['STUCK','Hey Alec, I took your gym troubleshooter.','',
+    "What's going on: "+(s?s.t:'Not sure'),
+    'Score: '+r.score+'/100',
+    AK.map(k=>{const a=r.ar[k];return AREAS[k].name+' '+(a.m?Math.round(a.p/a.m*100):0)+'%'}).join(' | ')];
+  if(r.leaks.length){lines.push('Biggest leak: '+r.leaks[0].k);
+    if(r.leaks.length>1)lines.push('Other leaks: '+r.leaks.slice(1).map(l=>l.k).join(', '))}
+  else lines.push('No obvious leaks');
+  return lines.join('\n');
+}
+async function copyText(){
+  try{await navigator.clipboard.writeText(resultText());return true}catch(e){return false}
+}
+
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.j)});
+$('back').addEventListener('click',()=>{if(st.step>0){st.step--;save();renderQ()}});
+$('copy').addEventListener('click',async()=>{$('msg').textContent=(await copyText())?'Copied. Paste it in a DM to @libroialiftscoaching.':"Couldn't copy here. Screenshot this page and send it instead."});
+$('send').addEventListener('click',async()=>{const ok=await copyText();$('msg').textContent=ok?'Copied. Paste it in the DM that just opened.':"Couldn't copy here. Screenshot this page and send it in the DM."});
+$('rmorebtn').addEventListener('click',()=>{$('rmore').querySelectorAll('[hidden]').forEach(a=>a.hidden=false);$('rmorebtn').hidden=true});
+$('redo').addEventListener('click',()=>{st={sit:null,ans:{},step:0};save();$('results').hidden=true;$('quiz').hidden=false;renderQ();window.scrollTo(0,0)});
+
+if(st.step>N&&Object.keys(st.ans).length===N)showResults();else{if(st.step>N)st.step=0;renderQ()}
+
+/* edit mode: only the page owner sees it. Save publishes a new version with the edited copy. */
+const PF=[['h1a','Headline, white part'],['h1b','Headline, grey part'],['intro','Intro paragraph'],['get1','What you get, 1'],['get2','What you get, 2'],['get3','What you get, 3'],
+  ['sitTitle','First question'],['sitHint','First question hint'],['hint','Hint when a question has none'],
+  ['tier1','Score label, 85 and up'],['tier2','Score label, 60 to 84'],['tier3','Score label, under 60'],
+  ['rsubTail','Results line after the leak count'],['winsH','Client wins heading'],['winsP','Client wins line'],['rsubNone','Results line when there are no leaks'],
+  ['topH','Biggest leak heading'],['topP','Biggest leak line'],['labNow','Card label, where you are'],['labNeed','Card label, where you should be'],['lock','Lock line on the biggest leak'],
+  ['moreH','Other leaks heading'],['moreP','Other leaks line'],['goodH','Doing right heading'],['goodP','Doing right line'],
+  ['ctaH','Coaching heading'],['ctaP','Coaching paragraph'],['cta1','Coaching bullet 1'],['cta2','Coaching bullet 2'],['cta3','Coaching bullet 3'],['cta4','Coaching bullet 4'],
+  ['sendBtn','Send button'],['copyBtn','Copy button'],['fine','Small print under the buttons'],['redo','Retake link'],['foot','Footer line']];
+let art=null;
+const fld=(path,label,val)=>'<label class="edf"><span>'+esc(label)+'</span><textarea data-p="'+path+'" rows="'+Math.max(1,Math.ceil(String(val||'').length/60))+'">'+esc(val||'')+'</textarea></label>';
+function buildEditor(){
+  let h='<section class="eds"><h3>Page text</h3>'+PF.map(([k,l])=>fld('page.'+k,l,P[k])).join('')+'</section>';
+  h+='<section class="eds"><h3>Area names</h3>'+AK.map(k=>fld('areas.'+k+'.name','Area name',AREAS[k].name)+fld('areas.'+k+'.note','Area note',AREAS[k].note)).join('')+'</section>';
+  h+='<section class="eds"><h3>First question answers</h3>'+SIT.map((o,j)=>'<div class="edo">'+fld('sit.'+j+'.t','Answer '+(j+1),o.t)+fld('sit.'+j+'.h','Results headline if they pick it',o.h)+'</div>').join('')+'</section>';
+  h+=Q.map((q,i)=>'<section class="eds"><h3>Question '+(i+1)+' <small>'+esc(AREAS[q.a].name)+'</small></h3>'+fld('q.'+i+'.q','Question',q.q)+fld('q.'+i+'.h','Hint (blank uses the default)',q.h)+
+    q.o.map((o,j)=>'<div class="edo '+(o.s===2?'g':o.s===1?'y':'r')+'">'+fld('q.'+i+'.o.'+j+'.t','Answer '+(j+1)+(o.s===2?', good':o.s===1?', small leak':', big leak'),o.t)+
+      (o.s===2?fld('q.'+i+'.o.'+j+'.g','Doing right chip',o.g):
+        fld('q.'+i+'.o.'+j+'.k','Leak title',o.k)+fld('q.'+i+'.o.'+j+'.now','Where you are',o.now)+fld('q.'+i+'.o.'+j+'.need','Where you should be',o.need)+fld('q.'+i+'.o.'+j+'.why','Why it holds you back',o.why))+'</div>').join('')+'</section>').join('');
+  $('edb').innerHTML=h;
+}
+const setPath=(o,p,v)=>{const ks=p.split('.');let x=o;for(let i=0;i<ks.length-1;i++)x=x[ks[i]];x[ks[ks.length-1]]=v};
+const edmsg=t=>{$('edm').textContent=t};
+const MK='<scr'+'ipt type="application/json" id="gt'+'copy" data-gt>';
+async function getSource(){
+  for(const u of [location.href.split('#')[0],'index.html']){
+    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const t=await r.text();
+      if(t.startsWith('<!DOCTYPE html>')&&t.split(MK).length===2)return t}catch(e){}
+  }
+  return null;
+}
+async function saveEdits(){
+  const D=JSON.parse(JSON.stringify(C));
+  for(const t of $('edb').querySelectorAll('textarea')){
+    const v=t.value.replace(/\s+/g,' ').trim(),p=t.dataset.p;
+    if(!v&&!/\.h$/.test(p)){t.focus();return edmsg("That box can't be empty.")}
+    setPath(D,p,v);
+  }
+  D.q.forEach(q=>{if(!q.h)delete q.h});
+  $('eds').disabled=true;edmsg('Saving...');
+  const src=await getSource();
+  if(!src){$('eds').disabled=false;return edmsg("Couldn't load the page file. Send Claude the change instead.")}
+  const clean=src.replace(new RegExp('<scr'+'ipt\\b(?![^>]*\\bdata-gt\\b)[^>]*>[\\s\\S]*?</scr'+'ipt>\\s*','gi'),'');
+  const json=JSON.stringify(D).replace(/</g,'\\u003c');
+  const i=clean.indexOf(MK),k=clean.indexOf('</'+'script>',i);
+  if(i<0||k<0){$('eds').disabled=false;return edmsg("Couldn't read the page file. Send Claude the change instead.")}
+  const out=clean.slice(0,i+MK.length)+json+clean.slice(k);
+  try{await art.publish(out);edmsg('Saved. Reloading...')}
+  catch(e){$('eds').disabled=false;const c=e&&(e.code||e.message)||'';edmsg(c==='conflict'?'Someone saved first. It will reload, then make your edit again.':"Couldn't save. "+c)}
+}
+const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function openEd(){$('ed').hidden=false;buildEditor();$('edb').querySelectorAll('textarea').forEach(fit);edmsg('');document.body.style.overflow='hidden';$('edb').scrollTop=0}
+$('edb').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit(e.target)});
+function closeEd(){$('ed').hidden=true;document.body.style.overflow=''}
+$('edbtn').addEventListener('click',openEd);
+$('edx').addEventListener('click',closeEd);
+$('eds').addEventListener('click',saveEdits);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ed').hidden)closeEd()});
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    const [u,a]=await Promise.all([window.claude.use('user'),window.claude.use('artifact')]);
+    if(!u||!a)return;
+    if(!(await u.isOwner()))return;
+    art=a;$('edbtn').hidden=false;
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>

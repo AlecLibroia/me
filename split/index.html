@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Maker | Alec Libroia</title>
+<meta name="description" content="A free split maker: pick 3 to 6 training days and get a full gym program built from a coach's real client templates, swap any exercise for one your gym has, filter by machine brand, and see a full breakdown of sets per muscle and session time. Ends with what a template cannot do, client wins and a 1:1 coaching offer through Instagram DM. Dark, premium fitness-app look with one red accent, like a workout split generator or program builder.">
+<meta property="og:title" content="Split Maker">
+<meta property="og:description" content="A free split maker: pick 3 to 6 training days and get a full gym program built from a coach's real client templates, swap any exercise for one your gym has, filter by machine brand, and see a full breakdown of sets per muscle and session time. Ends with what a template cannot do, client wins and a 1:1 coaching offer through Instagram DM. Dark, premium fitness-app look with one red accent, like a workout split generator or program builder.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday coaching, premium and calm, a coach who knows his stuff
+   IDEA a high-end training app: dark surfaces, crisp type, every tool works with one thumb
+   PICTURE the two tools are the picture: the split builder and the macro calculator, open and working
+   COLOUR near-black ground, graphite surfaces, white ink, one red accent #e8412c for actions and swaps
+   TYPE Inter Tight 800 for display, Inter for text
+   LAYOUT laptop: headline left, two buttons and stats right; phone: headline, buttons, stats, sticky apply bar */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0c;--s1:#141416;--s2:#1d1d20;--line:#2a2a2f;--ink:#f4f4f2;--mute:#9d9da4;--acc:#e8412c;--acct:#ff6a55;--disp:"Inter Tight","Helvetica Neue",Arial,sans-serif;--text:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 14px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+.note{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--s2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#d4351f}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acct);outline-offset:3px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
+.seg{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--mute);font:600 15px var(--text);cursor:pointer;white-space:nowrap;padding:0 10px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 64px;align-items:end;margin-bottom:32px}
+.shead h2{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.035em;margin:0}
+.shead p{font-size:18px;color:var(--mute);margin:0}
+@media(max-width:860px){.shead{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,18px);height:60px;background:rgba(11,11,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:800 18px/1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+.navr{display:flex;gap:8px}
+.nav .edbtn{border-color:var(--acc)}
+</style>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="../">Alec Libroia</a>
+  <span class="navr"><button class="btn edbtn" id="edbtn" type="button" hidden>Edit text</button><a class="btn" href="https://ig.me/m/libroialiftscoaching">DM me</a></span>
+</nav>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end;padding-top:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(46px,7vw,88px);line-height:.97;letter-spacing:-.04em;margin:0}
+.hero h1 .m{color:var(--mute)}
+.hero .sub{font-size:18.5px;color:#c9c9cd;margin-bottom:24px}
+.hero .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero .cta .btn{min-height:56px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:16px 16px 0 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats b{display:block;font:800 clamp(28px,3vw,36px)/1 var(--disp);letter-spacing:-.03em}
+.stats span{display:block;font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:420px){.hero .cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="start">
+  <div class="wrap hero">
+    <h1><span data-k="h1a">Stop program hopping.</span> <span class="m" data-k="h1b">Run this.</span></h1>
+    <div>
+      <p class="sub" data-k="intro">These are the exact splits I run my clients on. Pick how many days you can actually train, swap anything your gym doesn&#x27;t have, and stick with it. It&#x27;s not the split you pick that grows you. It&#x27;s how long you actually stick with it.</p>
+      <div class="cta">
+        <a class="btn pri" href="#split" data-k="heroBtn1">Build my split</a>
+        <a class="btn" href="#coach" data-k="heroBtn2">Have me run it for you</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font:600 14px var(--text);cursor:pointer;white-space:nowrap}
+.mchips button:hover{color:var(--ink)}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.cards3 .card p{margin:0;font-size:15.5px;color:#c9c9cd}
+@media(max-width:900px){.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards3{grid-template-columns:minmax(0,1fr)}.mg thead{display:none}.mg tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.mg tr:last-child{border-bottom:0}.mg td{border:0;padding:3px 0}.mg td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute)}.mg td:first-child::before{content:none}.mg td:first-child{padding-bottom:6px}}
+@media(max-width:380px){.fields{grid-template-columns:minmax(0,1fr)}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.big{font:700 clamp(21px,2.2vw,25px)/1.25 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.card>p{color:#c9c9cd}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:12px 0 12px 26px;border-top:1px solid var(--line);position:relative;color:#c9c9cd}
+.list li:first-child{border-top:0;padding-top:4px}
+.list li::before{content:"";position:absolute;left:2px;top:22px;width:10px;height:2px;background:var(--acc)}
+.list li:first-child::before{top:14px}
+.list b{color:var(--ink);font-weight:600}
+</style>
+<style>
+#split{border-top:1px solid var(--line)}
+.builder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.bctl{position:sticky;top:84px}
+.bctl h4{margin-top:22px}
+.bctl h4:first-child{margin-top:0}
+.tname{font:700 22px/1.2 var(--disp);letter-spacing:-.02em;margin:18px 0 4px}
+.tnote{font-size:15px;color:var(--mute);margin:0}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.day{min-height:68px;border:1px solid var(--line);border-radius:12px;padding:9px 7px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;background:var(--s2);color:var(--ink);font:14px/1.15 var(--text);transition:border-color .15s}
+.day span{font-size:12px;color:var(--mute)}
+.day b{font:700 15px/1.1 var(--disp);letter-spacing:-.01em}
+.day:hover{border-color:#3a3a40}
+.day.rest{background:transparent;border-style:dashed;cursor:default}
+.day.rest b{color:#5f5f66;font-weight:600}
+.day[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.day[aria-pressed=true] span{color:#ffd9d3}
+.bacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bacts .pri{flex:1}
+.copied{min-height:1.5em;margin:10px 0 0}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding-bottom:6px}
+.dhead h3{margin:0}
+.dhead span{font-size:14px;color:var(--mute)}
+.ex{list-style:none;margin:0 0 14px;padding:0;counter-reset:e}
+.ex li{counter-increment:e;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ex li::before{content:counter(e);grid-row:1/span 2;align-self:center;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+.exm{grid-column:2;font-size:13px;font-weight:600;color:var(--mute)}
+.sel{grid-column:2;position:relative;display:block}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 42px 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 16px var(--text);cursor:pointer}
+.sel::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select.sw{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.exr{grid-column:3;grid-row:1/span 2;text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.exr b{display:block;color:var(--ink);font:700 17px/1.2 var(--disp)}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}.bctl{position:static}}
+@media(max-width:520px){.ex li{grid-template-columns:22px minmax(0,1fr)}.exr{grid-column:2;grid-row:auto;text-align:left}.exr b{display:inline;margin-right:6px}}
+.card>p.tname{color:var(--ink)}
+.exm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.exm b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.exm span{font-size:12.5px;font-weight:500;color:var(--mute)}
+.moves{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+.mhead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;margin-bottom:24px;align-items:start}
+.mhead h3{margin:0;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em}
+.mhead p{margin:0;color:#c9c9cd;font-size:17px}
+.ja{width:100%;border-collapse:collapse;font-size:15px}
+.ja th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:0 16px 12px 0;border-bottom:1px solid var(--line)}
+.ja td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#c9c9cd}
+.ja tr:last-child td{border-bottom:0}
+.ja td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.ja td:nth-child(3){color:var(--acct);font-weight:600;white-space:nowrap}
+.mh{margin:0 0 20px;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em}
+.stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px}
+.stick h4,.cards3 h4{font-size:21px;margin-bottom:10px}
+@media(max-width:860px){.mhead,.stick{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ja thead{display:none}.ja tr{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}.ja tr:last-child{border-bottom:0}.ja td,.ja td:nth-child(3){border:0;padding:0;white-space:normal}.ja td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:6px}.ja td:first-child::before{content:none}.ja td:first-child{font-size:17px}}
+.jbtn{background:none;border:0;padding:4px 0;margin:-4px 0;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline dotted color-mix(in srgb,var(--acc) 80%,transparent);text-decoration-thickness:2px;text-underline-offset:5px;display:inline-flex;align-items:center;gap:8px}
+.jbtn::after{content:"?";flex:none;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acct);font:700 11px/1 var(--text)}
+.jbtn:hover{color:var(--acct)}
+.jbtn.sm{font-size:12.5px;font-weight:500;color:var(--mute);padding:6px 0;margin:-6px 0;text-underline-offset:4px;gap:6px}
+.jbtn.sm::after{width:15px;height:15px;font-size:10px}
+.jhint{margin:-8px 0 12px}
+.jm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.jm[hidden]{display:none}
+.jmb{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.jmp{position:relative;width:min(100%,400px);max-height:calc(100vh - 32px);overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px 22px 22px;animation:pop .2s ease-out}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.jmh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jmh h3{margin:0;font-size:26px}
+.jmx{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.jml{color:#c9c9cd;font-size:16.5px;margin:12px 0 14px}
+.jmd{margin:0;display:grid}
+.jmd div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.jmd dt{color:var(--mute)}
+.jmd dd{margin:0;font-weight:600}
+@media(max-width:600px){.jm{place-items:end center;padding:0}.jmp{width:100%;border-radius:22px 22px 0 0;max-height:92vh;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.jmd div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.six{margin-top:8px}
+.sel select optgroup{color:var(--mute);font-weight:600}
+.sel select option{color:var(--ink);font-weight:500}
+.pick summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;padding:4px 0;border-radius:12px}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"+";flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-size:24px;line-height:1;transition:transform .2s}
+.pick[open] summary::after{transform:rotate(45deg)}
+.pick summary:hover::after{background:var(--s2)}
+.pick .mh{margin:0}
+.pks{display:block;font-size:15px;color:var(--mute);margin-top:6px}
+.pick[open] summary{margin-bottom:20px}
+.bdbtn{width:100%;margin-top:18px;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.bdbtn[aria-expanded=true]{background:var(--s2)}
+.bd{margin-top:20px;scroll-margin-top:80px}
+.bstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 26px}
+.bstats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bstats b{display:block;font:800 30px/1 var(--disp);letter-spacing:-.03em}
+.bstats span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.3}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.bt{width:100%;border-collapse:collapse;font-size:15px}
+.bt th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:0 10px 10px 0;border-bottom:1px solid var(--line)}
+.bt td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.bt td:first-child{font-weight:700;font-family:var(--disp);font-size:16px}
+.bkey{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:-2px 0 10px}
+.bkey span{display:flex;align-items:center;gap:6px}
+.bkey i{width:12px;height:12px;border-radius:3px}
+.kd{background:var(--acc)}.ki{background:color-mix(in srgb,var(--acc) 35%,var(--s2))}
+.bm{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em 5.6em;gap:10px;align-items:center;padding:6px 0;font-size:14.5px}
+.bm>span:first-child{font-weight:600}
+.bm i{display:flex;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bm em{display:block;height:100%;background:var(--acc)}
+.bm u{display:block;height:100%;background:color-mix(in srgb,var(--acc) 35%,var(--s2))}
+.bm b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bm b small{color:var(--mute);font-weight:500;font-size:12px}
+.bm .bf{font-size:12.5px;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}.bstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bt thead{display:none}.bt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.bt td{border:0;padding:2px 0}.bt td:first-child{grid-column:1/-1}.bt td::before{content:attr(data-l)": ";color:var(--mute);font-size:13px}.bt td:first-child::before{content:none}.bm{grid-template-columns:6.4em minmax(0,1fr) 3.4em;font-size:14px}.bm .bf{grid-column:1/-1;margin-top:-4px}}
+.opt{font-family:var(--text);font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+.bchips button{min-height:38px;padding:0 12px;font-size:13.5px}
+</style>
+<section class="band" id="split">
+  <div class="wrap">
+    <div class="shead">
+      <h2 data-k="splitH">Build your split</h2>
+      <p data-k="splitP">Pick how many days you can actually train, not how many you wish you could. You get the full program. Swap anything your gym doesn&#x27;t have and your progress still counts.</p>
+    </div>
+    <div class="builder">
+      <div class="card bctl">
+        <h4>1. Days per week</h4>
+        <div class="seg" id="days"><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button></div>
+        <div class="seg six" id="six" hidden><button type="button" data-s="ul">Upper/lower</button><button type="button" data-s="ppl">Push/pull/legs</button></div>
+        <p class="tname" id="tname">4-day upper/lower</p>
+        <p class="tnote" id="tnote"></p>
+        <h4>2. Your week</h4>
+        <div class="week" id="week"></div>
+        <h4 style="margin-top:22px">3. Your gym's machines <span class="opt">(optional)</span></h4>
+        <p class="note" style="margin:0 0 10px" data-k="brandsNote">Tap the brands your gym has and the swap lists only show those machines. Leave them all off to see every brand.</p>
+        <div class="mchips bchips" id="brands"></div>
+        <button type="button" class="btn bdbtn" id="bdbtn" aria-expanded="false" aria-controls="bd">Full split breakdown</button>
+        <div class="bacts">
+          <button type="button" class="btn pri" id="copy">Copy my program</button>
+          <button type="button" class="btn" id="resetsw">Reset swaps</button>
+        </div>
+        <p class="note copied" id="copied" aria-live="polite"></p>
+        <p class="note" style="margin:0" data-k="ruleNote">These are the exact templates I run with my clients. Every exercise is 2 sets of 5 to 9 reps, taken to failure with good form, in this order. Zero reps left in the tank. Rest days, you still hit your steps.</p>
+      </div>
+      <div class="card">
+        <div class="dhead"><h3 id="dname">Upper</h3><span id="dmeta"></span></div>
+        <ol class="ex" id="ex"></ol>
+        <p class="note" style="margin:0" data-k="exNote">Tap any exercise to swap it. Every option works the same muscle the same way, so your progress still counts. Swaps save on this device.</p>
+      </div>
+    </div>
+    <div class="card bd" id="bd" hidden>
+      <div class="dhead"><h3>Full split breakdown</h3><span id="bdname"></span></div>
+      <div class="bstats" id="bstats"></div>
+      <div class="bgrid">
+        <div>
+          <h4>Per session</h4>
+          <table class="bt"><thead><tr><th>Day</th><th>Per week</th><th>Exercises</th><th>Hard sets</th><th>Rough time</th></tr></thead><tbody id="bsess"></tbody></table>
+          <p class="note" style="margin:10px 0 0">Rough time assumes 2 to 3 minutes per set including rest. You rest until you're ready, so yours can run shorter or longer.</p>
+          <h4 style="margin-top:26px">What this split focuses on</h4>
+          <p id="bfocus" style="color:#c9c9cd"></p>
+          <ul class="list" id="bflags"></ul>
+        </div>
+        <div>
+          <h4>Sets per muscle, per week</h4>
+          <div class="bkey"><span><i class="kd"></i>Direct</span><span><i class="ki"></i>Indirect</span></div>
+          <div id="bmus"></div>
+          <p class="note" style="margin:10px 0 0">Direct sets are exercises where that muscle is the main target. Indirect counts half a set for muscles that help out, like biceps on rows or triceps on presses. Changes with your swaps.</p>
+        </div>
+      </div>
+    </div>
+    <div class="moves" id="moves">
+      <details class="pick">
+        <summary><span><h3 class="mh" data-k="pickH">Picking exercises</h3><span class="pks" data-k="pickS">4 rules for picking exercises and actually sticking with them</span></span></summary>
+      <div class="card stick">
+        <div>
+          <h4 data-k="stickH">Stick to one machine for as long as humanly possible</h4>
+          <p class="big" data-k="stickBig">Switching machines is one of the easiest ways to fuck up your progress without even noticing.</p>
+          <p class="note" style="margin:0" data-k="stickNote">Only switch if it hurts, you max out the stack, or your gym gets rid of it. When you do, pick a swap from the dropdown so it still hits the same muscle the same way.</p>
+        </div>
+        <ul class="list">
+          <li><b data-k="l1b">Every machine is built different.</b> <span data-k="l1">Different pulleys, different seats, different resistance. 100 lb on one chest press isn&#x27;t 100 lb on another, so your numbers don&#x27;t carry over.</span></li>
+          <li><b data-k="l2b">New exercises fake progress.</b> <span data-k="l2">The first few weeks on anything new, your lifts jump because you&#x27;re getting better at the movement, not because you grew. Switch every month and you live in that phase forever. Feels like progress. Your physique doesn&#x27;t change.</span></li>
+          <li><b data-k="l3b">Staying put makes every rep count.</b> <span data-k="l3">Months on the same machine and one more rep actually means you got stronger. That&#x27;s how you know you&#x27;re growing.</span></li>
+          <li><b data-k="l4b">You can push harder.</b> <span data-k="l4">The better you know a movement, the closer to real failure you can take it with good form.</span></li>
+        </ul>
+      </div>
+      <div class="cards3">
+        <div class="card"><h4 data-k="c1h">More sets isn&#x27;t more growth</h4><p data-k="c1p">When I started I did 4 sets of 12 to failure on everything. Sets 3 and 4 weren&#x27;t pushing the needle for shit. They just made me tired. Your first hard set does the most work, the second still adds a lot, and after that it&#x27;s mostly fatigue.</p></div>
+        <div class="card"><h4 data-k="c2h">Chest gets two movements</h4><p data-k="c2p">One where your arm sweeps across your body, like a press or a fly. One where it drives up and forward, like an incline press, for upper chest. That&#x27;s the whole chest without doubling up.</p></div>
+        <div class="card"><h4 data-k="c3h">Pushdowns: bar, not rope</h4><p data-k="c3p">On the rope your grip gives out before your triceps do, so you never load them heavy enough. With a bar, your triceps are the thing that fails.</p></div>
+      </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+.gapsec{border-top:1px solid var(--line)}
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gaps div{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:18px;padding:20px 22px}
+.gaps h4{font-size:20px;margin-bottom:6px}
+.gaps p{margin:0;color:#c9c9cd;font-size:15.5px}
+@media(max-width:760px){.gaps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band gapsec" id="gap"><div class="wrap">
+  <div class="shead"><h2 data-k="gapH">A split is the easy part.</h2><p data-k="gapP">Most people know something&#x27;s off with their training. They just don&#x27;t know what. Here&#x27;s what a template can&#x27;t do for you.</p></div>
+  <div class="gaps"><div><h4 data-k="g1h">It can&#x27;t see your form</h4><p data-k="g1p">If you don&#x27;t know if you&#x27;re doing something right, chances are you&#x27;re doing it wrong. Most people&#x27;s form is garbage and they have no idea.</p></div><div><h4 data-k="g2h">It can&#x27;t tell if you&#x27;re stopping short</h4><p data-k="g2p">The main thing I see in client videos: people squint a little, go &quot;ah,&quot; and rack it. Bro, you had like another five in you.</p></div><div><h4 data-k="g3h">It can&#x27;t tell you when to add weight</h4><p data-k="g3p">Or if you&#x27;re progressing as fast as you should be. Add too little and you stall. Add too much and your form goes to shit.</p></div><div><h4 data-k="g4h">It can&#x27;t move with your week</h4><p data-k="g4p">Exams, work, a trip home. Life happens and a template doesn&#x27;t plan around it. That&#x27;s what a coach is for.</p></div></div>
+</div></section>
+<style>
+.winsec{border-top:1px solid var(--line)}
+.winsgrid{columns:3 260px;column-gap:14px}
+.win{break-inside:avoid;margin:0 0 14px;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.win img{display:block;width:100%;height:auto}
+.win figcaption{padding:14px 16px;font-size:15.5px;color:var(--ink)}
+.win figcaption span{display:block;margin-top:6px;font-size:13.5px;color:var(--mute)}
+.winsmore{display:flex;margin:4px auto 0;min-width:min(100%,320px)}
+.winempty{border:1px dashed var(--line);border-radius:16px;padding:20px;color:var(--mute);margin:0;column-span:all}
+</style>
+<section class="band winsec" id="wins" hidden><div class="wrap">
+  <div class="shead"><h2 data-k="winsH">Client wins</h2><p data-k="winsP">Real messages from my clients. Names cropped out.</p></div>
+  <div class="winsgrid" id="winsgrid"></div>
+</div></section>
+<style>
+.coachsec{border-top:1px solid var(--line)}
+.ctab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:center;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.ctab h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin-bottom:14px}
+.ctab p{color:#c9c9cd;font-size:17px}
+.ctab ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ctab li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15.5px;font-weight:500}
+.ctab li::before{content:"";width:8px;height:8px;margin:8px 0 0 6px;border-radius:50%;background:var(--acc)}
+.acts{display:grid;gap:10px}
+.acts .btn{width:100%;white-space:normal;text-align:center;line-height:1.2;padding:12px 18px}
+.smsg{min-height:1.4em;margin:2px 0 0;font-size:14px;color:var(--acct)}
+.fine{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+@media(max-width:860px){.ctab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band coachsec" id="coach"><div class="wrap card ctab">
+  <div><h2 data-k="ctaH">Want me to run it with you?</h2><p data-k="ctaP">This is the same split my clients run. The difference is I&#x27;m watching their form videos, telling them when to add weight, and changing things before they stall. And every change comes with the why, so you&#x27;re not just following orders.</p><ul><li data-k="cta1">A program built around your gym and your schedule</li><li data-k="cta2">Form videos reviewed, so I can tell you when you&#x27;re stopping short</li><li data-k="cta3">Weekly check-ins so you keep progressing</li><li data-k="cta4">Text me anytime, answered within 24 hours</li></ul></div>
+  <div class="acts"><a class="btn pri" id="send" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener" data-k="sendBtn">Send me your split</a><p class="smsg" id="smsg" role="status"></p><p class="fine" data-k="fine">Send it over and I&#x27;ll tell you what I&#x27;d change for you. It starts with SPLIT so I know it came from here.</p></div>
+</div></section>
+<style>
+.foot2{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:14px}
+.foot2 .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot2 a{color:var(--ink)}
+</style>
+<footer class="foot2"><div class="wrap"><span>Alec Libroia Coaching</span><span data-k="foot">General info, not medical advice. Dealing with an injury? See a doctor or PT before you start.</span><a href="https://ig.me/m/libroialiftscoaching">@libroialiftscoaching</a></div></footer>
+<style>
+.ed{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.edh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--s1)}
+.edh b{font:800 20px var(--disp);letter-spacing:-.02em;margin-right:auto}
+.edh .btn{min-height:44px;padding:0 18px}
+.edm{flex-basis:100%;order:3;font-size:14px;color:var(--acct);min-height:1.2em}
+.edb{flex:1;overflow:auto;padding:8px max(4vw,16px) 48px}
+.edb>*{max-width:760px;margin-left:auto;margin-right:auto}
+.eds{padding:22px 0;border-bottom:1px solid var(--line)}
+.eds h3{font-size:22px;margin-bottom:14px}
+.edf{display:grid;gap:6px;margin-bottom:12px}
+.edf span{font-size:13px;font-weight:600;color:var(--mute)}
+.edf textarea{width:100%;resize:none;overflow:hidden;min-height:46px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:16px/1.45 var(--text)}
+.edf textarea:focus{outline:2px solid var(--acct);outline-offset:1px}
+.edw{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--s1)}
+.edw img{display:block;max-width:100%;max-height:260px;border-radius:10px;margin-bottom:12px}
+.edrm{min-height:40px;font-size:14px}
+.edadd{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.edadd .btn{min-height:46px}
+.edtip{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+</style>
+<div class="ed" id="ed" role="dialog" aria-modal="true" aria-label="Edit text" hidden>
+  <div class="edh"><b>Edit text</b><button class="btn" type="button" id="edx">Cancel</button><button class="btn pri" type="button" id="eds">Save</button><span class="edm" id="edm" role="status"></span></div>
+  <div class="edb" id="edb"></div>
+</div>
+<script type="application/json" id="gtcopy" data-gt>{"page":{"h1a":"Stop program hopping.","h1b":"Run this.","intro":"These are the exact splits I run my clients on. Pick how many days you can actually train, swap anything your gym doesn't have, and stick with it. It's not the split you pick that grows you. It's how long you actually stick with it.","heroBtn1":"Build my split","heroBtn2":"Have me run it for you","splitH":"Build your split","splitP":"Pick how many days you can actually train, not how many you wish you could. You get the full program. Swap anything your gym doesn't have and your progress still counts.","brandsNote":"Tap the brands your gym has and the swap lists only show those machines. Leave them all off to see every brand.","ruleNote":"These are the exact templates I run with my clients. Every exercise is 2 sets of 5 to 9 reps, taken to failure with good form, in this order. Zero reps left in the tank. Rest days, you still hit your steps.","exNote":"Tap any exercise to swap it. Every option works the same muscle the same way, so your progress still counts. Swaps save on this device.","pickH":"Picking exercises","pickS":"4 rules for picking exercises and actually sticking with them","stickH":"Stick to one machine for as long as humanly possible","stickBig":"Switching machines is one of the easiest ways to fuck up your progress without even noticing.","stickNote":"Only switch if it hurts, you max out the stack, or your gym gets rid of it. When you do, pick a swap from the dropdown so it still hits the same muscle the same way.","l1b":"Every machine is built different.","l1":"Different pulleys, different seats, different resistance. 100 lb on one chest press isn't 100 lb on another, so your numbers don't carry over.","l2b":"New exercises fake progress.","l2":"The first few weeks on anything new, your lifts jump because you're getting better at the movement, not because you grew. Switch every month and you live in that phase forever. Feels like progress. Your physique doesn't change.","l3b":"Staying put makes every rep count.","l3":"Months on the same machine and one more rep actually means you got stronger. That's how you know you're growing.","l4b":"You can push harder.","l4":"The better you know a movement, the closer to real failure you can take it with good form.","c1h":"More sets isn't more growth","c1p":"When I started I did 4 sets of 12 to failure on everything. Sets 3 and 4 weren't pushing the needle for shit. They just made me tired. Your first hard set does the most work, the second still adds a lot, and after that it's mostly fatigue.","c2h":"Chest gets two movements","c2p":"One where your arm sweeps across your body, like a press or a fly. One where it drives up and forward, like an incline press, for upper chest. That's the whole chest without doubling up.","c3h":"Pushdowns: bar, not rope","c3p":"On the rope your grip gives out before your triceps do, so you never load them heavy enough. With a bar, your triceps are the thing that fails.","gapH":"A split is the easy part.","gapP":"Most people know something's off with their training. They just don't know what. Here's what a template can't do for you.","g1h":"It can't see your form","g1p":"If you don't know if you're doing something right, chances are you're doing it wrong. Most people's form is garbage and they have no idea.","g2h":"It can't tell if you're stopping short","g2p":"The main thing I see in client videos: people squint a little, go \"ah,\" and rack it. Bro, you had like another five in you.","g3h":"It can't tell you when to add weight","g3p":"Or if you're progressing as fast as you should be. Add too little and you stall. Add too much and your form goes to shit.","g4h":"It can't move with your week","g4p":"Exams, work, a trip home. Life happens and a template doesn't plan around it. That's what a coach is for.","winsH":"Client wins","winsP":"Real messages from my clients. Names cropped out.","ctaH":"Want me to run it with you?","ctaP":"This is the same split my clients run. The difference is I'm watching their form videos, telling them when to add weight, and changing things before they stall. And every change comes with the why, so you're not just following orders.","cta1":"A program built around your gym and your schedule","cta2":"Form videos reviewed, so I can tell you when you're stopping short","cta3":"Weekly check-ins so you keep progressing","cta4":"Text me anytime, answered within 24 hours","sendBtn":"Send me your split","fine":"Send it over and I'll tell you what I'd change for you. It starts with SPLIT so I know it came from here.","foot":"General info, not medical advice. Dealing with an injury? See a doctor or PT before you start."},"fields":[["h1a","Headline, white part"],["h1b","Headline, grey part"],["intro","Intro paragraph"],["heroBtn1","Top button 1"],["heroBtn2","Top button 2"],["splitH","Builder heading"],["splitP","Builder intro"],["brandsNote","Gym brands note"],["ruleNote","Note under the buttons"],["exNote","Note under the exercise list"],["pickH","Picking exercises heading"],["pickS","Picking exercises subline"],["stickH","Machine rule heading"],["stickBig","Machine rule big line"],["stickNote","Machine rule note"],["l1b","Reason 1, bold"],["l1","Reason 1"],["l2b","Reason 2, bold"],["l2","Reason 2"],["l3b","Reason 3, bold"],["l3","Reason 3"],["l4b","Reason 4, bold"],["l4","Reason 4"],["c1h","Card 1 title"],["c1p","Card 1 text"],["c2h","Card 2 title"],["c2p","Card 2 text"],["c3h","Card 3 title"],["c3p","Card 3 text"],["gapH","Gap section heading"],["gapP","Gap section intro"],["g1h","Gap 1 title"],["g1p","Gap 1 text"],["g2h","Gap 2 title"],["g2p","Gap 2 text"],["g3h","Gap 3 title"],["g3p","Gap 3 text"],["g4h","Gap 4 title"],["g4p","Gap 4 text"],["winsH","Client wins heading"],["winsP","Client wins line"],["ctaH","Coaching heading"],["ctaP","Coaching paragraph"],["cta1","Coaching bullet 1"],["cta2","Coaching bullet 2"],["cta3","Coaching bullet 3"],["cta4","Coaching bullet 4"],["sendBtn","Send button"],["fine","Small print under the button"],["foot","Footer line"]],"wins":[{"img":"../img/IMG_8592.jpg","cap":"Loving the new split.","who":""},{"img":"../img/IMG_8344.jpg","cap":"2 heavy sets. Pump everywhere.","who":""},{"img":"../img/IMG_8594.jpg","cap":"Dips, incline and flat in one day was too much. Now he knows why.","who":""},{"img":"../img/IMG_8597.jpg","cap":"205 for 5 on bench.","who":""},{"img":"../img/IMG_8141.jpg","cap":"Form check showed he had more in him.","who":""},{"img":"../img/copy_07D5E5F2.jpg","cap":"Back progress, in his own words.","who":""},{"img":"../img/copy_1EE5BFE1.jpg","cap":"Front and back, before and after.","who":""},{"img":"../img/copy_7EDD9CED.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_B4292137.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_EE367695.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_DFBB8C02.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_B3812ECC.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_AC6C0732.jpg","cap":"Before and after.","who":""},{"img":"../img/copy_37B384B3.jpg","cap":"Back and front, before and after.","who":""},{"img":"../img/older_front.jpg","cap":"Same client, earlier check-in on the left. Front.","who":""},{"img":"../img/older_side.jpg","cap":"Same client, earlier check-in on the left. Side.","who":""},{"img":"../img/older_back.jpg","cap":"Same client, earlier check-in on the left. Back.","who":""},{"img":"../img/older_other_side.jpg","cap":"Same client, earlier check-in on the left. Other side.","who":""},{"img":"../img/IMG_6833.jpg","cap":"Almost 40 lb down.","who":""},{"img":"../img/IMG_7360.jpg","cap":"Insane differences vs anyone he worked with before.","who":""},{"img":"../img/IMG_6835.jpg","cap":"Most talented trainer he has had, by far.","who":""},{"img":"../img/IMG_7351.jpg","cap":"Stronger and happier with how he looks.","who":""},{"img":"../img/IMG_6834.jpg","cap":"More confident in the gym.","who":""},{"img":"../img/IMG_8584.jpg","cap":"Progress pic, and what he had to say about it.","who":""},{"img":"../img/IMG_8603.jpg","cap":"Feels like a different person.","who":""},{"img":"../img/IMG_8606.jpg","cap":"Feeling better ever since the program.","who":""},{"img":"../img/IMG_8604.jpg","cap":"Almost 3 months in.","who":""},{"img":"../img/IMG_8602.jpg","cap":"Hitting his macros. Waist tighter in 2 weeks.","who":""},{"img":"../img/IMG_8605.jpg","cap":"Down to 180.4 and looking athletic, not skinny.","who":""},{"img":"../img/IMG_8598.jpg","cap":"Carbs and pre-workout timed right. Ripping it.","who":""},{"img":"../img/IMG_8599.jpg","cap":"Little differences after one week.","who":""},{"img":"../img/IMG_8591.jpg","cap":"Already moved his weights up from last week.","who":""},{"img":"../img/IMG_6857.jpg","cap":"Noticeable progress in a month.","who":""},{"img":"../img/IMG_8345.jpg","cap":"Already seeing the difference in the mirror.","who":""},{"img":"../img/IMG_8352.jpg","cap":"Eating an hour before the gym. Way stronger.","who":""},{"img":"../img/IMG_8335.jpg","cap":"Eating dialed. Doesn't feel dead in the gym.","who":""},{"img":"../img/IMG_8149.jpg","cap":"Getting a little bigger.","who":""},{"img":"../img/IMG_8174.jpg","cap":"Happy with the progress so far.","who":""},{"img":"../img/IMG_8601.jpg","cap":"Thought he was at failure. Had 3 more reps.","who":""},{"img":"../img/IMG_8595.jpg","cap":"That breakdown blew his mind.","who":""},{"img":"../img/IMG_8593.jpg","cap":"Squat stance fix.","who":""},{"img":"../img/IMG_8596.jpg","cap":"Deeper on shoulder press. He sees the difference.","who":""},{"img":"../img/IMG_8607.jpg","cap":"Lat pulldown form fix.","who":""},{"img":"../img/IMG_8231.jpg","cap":"The specifics matter.","who":""},{"img":"../img/IMG_8503.jpg","cap":"Legs pumped like never before.","who":""}]}</script>
+<script data-gt>
+/* shared edit mode: page text lives in the gtcopy JSON block. Only the owner sees Edit text. Save publishes a new version. */
+window.GT=(()=>{
+const C=JSON.parse(document.getElementById('gtcopy').textContent);
+const P=C.page;if(!Array.isArray(C.wins))C.wins=[];
+const PF=C.fields||[];
+const $i=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const apply=()=>document.querySelectorAll('[data-k]').forEach(el=>{const v=P[el.dataset.k];if(typeof v==='string')el.textContent=v});
+apply();
+let owner=false,art=null,assets=null,W=[];
+const okUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('https://')||u.startsWith('../img/'));
+let winsAll=false;const WLIM=6;
+function renderWins(){
+  const sec=$i('wins');if(!sec)return;
+  const w=C.wins.filter(x=>x&&(x.img||x.cap));
+  sec.hidden=!w.length&&!owner;
+  const show=winsAll||w.length<=WLIM+2?w:w.slice(0,WLIM);
+  $i('winsgrid').innerHTML=w.length?show.map(x=>'<figure class="win">'+(x.img&&okUrl(x.img)?'<img src="'+esc(x.img)+'" alt="'+esc(x.cap||'Client win')+'" loading="lazy">':'')+((x.cap||x.who)?'<figcaption>'+esc(x.cap||'')+(x.who?'<span>'+esc(x.who)+'</span>':'')+'</figcaption>':'')+'</figure>').join(''):
+    '<p class="winempty">Only you can see this box. Add client screenshots, comments or quotes with Edit text and this section shows up for everyone. Get their OK first and crop out names.</p>';
+  $i('winsgrid').querySelectorAll('.win img').forEach(im=>im.addEventListener('error',()=>{const f=im.closest('.win');if(f&&!f.querySelector('figcaption'))f.remove();else im.remove()}));
+  let mb=$i('winsmore');
+  if(!mb){mb=document.createElement('button');mb.type='button';mb.id='winsmore';mb.className='btn winsmore';$i('winsgrid').after(mb);mb.addEventListener('click',()=>{winsAll=true;renderWins()})}
+  mb.hidden=show.length===w.length;mb.textContent='See all '+w.length+' client wins';
+}
+renderWins();
+const fld=(path,label,val)=>'<label class="edf"><span>'+esc(label)+'</span><textarea data-p="'+path+'">'+esc(val||'')+'</textarea></label>';
+const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function winsEd(){
+  return W.map((x,i)=>'<div class="edw">'+(x.img&&okUrl(x.img)?'<img src="'+esc(x.img)+'" alt="">':'')+
+    '<label class="edf"><span>'+(x.img?'Caption (optional)':'Quote or comment')+'</span><textarea data-w="'+i+'" data-f="cap">'+esc(x.cap||'')+'</textarea></label>'+
+    '<label class="edf"><span>Who (first name or initials, optional)</span><textarea data-w="'+i+'" data-f="who">'+esc(x.who||'')+'</textarea></label>'+
+    '<button type="button" class="btn edrm" data-rm="'+i+'">Remove</button></div>').join('')+
+    '<div class="edadd"><label class="btn"><input type="file" id="edfile" accept="image/*" multiple hidden>Add screenshot</label><button type="button" class="btn" id="edq">Add quote</button></div>'+
+    '<p class="edtip">Only post wins you have their OK for. Crop or blur names and faces unless they said yes.</p>';
+}
+function build(){
+  let h='<section class="eds"><h3>Page text</h3>'+PF.map(([k,l])=>fld('page.'+k,l,P[k])).join('')+'</section>';
+  h+='<section class="eds"><h3>Client wins</h3><div id="edwins">'+winsEd()+'</div></section>';
+  $i('edb').innerHTML=h;
+  $i('edb').querySelectorAll('textarea').forEach(fit);
+}
+function rebuildWins(){$i('edwins').innerHTML=winsEd();$i('edwins').querySelectorAll('textarea').forEach(fit)}
+const msg=t=>{$i('edm').textContent=t};
+const setPath=(o,p,v)=>{const ks=p.split('.');let x=o;for(let i=0;i<ks.length-1;i++)x=x[ks[i]];x[ks[ks.length-1]]=v};
+const MK='<scr'+'ipt type="application/json" id="gt'+'copy" data-gt>';
+async function source(){
+  for(const u of [location.href.split('#')[0],'index.html']){
+    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const t=await r.text();
+      if(t.startsWith('<!DOCTYPE html>')&&t.split(MK).length===2)return t}catch(e){}
+  }
+  return null;
+}
+async function save(){
+  const D=JSON.parse(JSON.stringify(C));
+  for(const t of $i('edb').querySelectorAll('textarea[data-p]')){
+    const v=t.value.replace(/\s+/g,' ').trim();
+    if(!v){t.focus();return msg("That box can't be empty.")}
+    setPath(D,t.dataset.p,v);
+  }
+  D.wins=W.map(x=>({img:x.img||'',cap:(x.cap||'').replace(/\s+/g,' ').trim(),who:(x.who||'').replace(/\s+/g,' ').trim()})).filter(x=>x.img||x.cap);
+  $i('eds').disabled=true;msg('Saving...');
+  const src=await source();
+  if(!src){$i('eds').disabled=false;return msg("Couldn't load the page file. Send Claude the change instead.")}
+  const clean=src.replace(new RegExp('<scr'+'ipt\\b(?![^>]*\\bdata-gt\\b)[^>]*>[\\s\\S]*?</scr'+'ipt>\\s*','gi'),'');
+  const i=clean.indexOf(MK),k=clean.indexOf('</'+'script>',i);
+  if(i<0||k<0){$i('eds').disabled=false;return msg("Couldn't read the page file. Send Claude the change instead.")}
+  const out=clean.slice(0,i+MK.length)+JSON.stringify(D).replace(/</g,'\\u003c')+clean.slice(k);
+  try{await art.publish(out);msg('Saved. Reloading...')}
+  catch(e){$i('eds').disabled=false;const c=e&&(e.code||e.message)||'';msg(c==='conflict'?'Someone saved first. It will reload, then make your edit again.':"Couldn't save. "+c)}
+}
+function open(){W=JSON.parse(JSON.stringify(C.wins));$i('ed').hidden=false;build();msg('');document.body.style.overflow='hidden';$i('edb').scrollTop=0}
+function close(){$i('ed').hidden=true;document.body.style.overflow=''}
+$i('edbtn').addEventListener('click',open);
+$i('edx').addEventListener('click',close);
+$i('eds').addEventListener('click',save);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$i('ed').hidden)close()});
+$i('edb').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;fit(t);if(t.dataset.w!=null)W[+t.dataset.w][t.dataset.f]=t.value});
+$i('edb').addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]');if(rm){W.splice(+rm.dataset.rm,1);rebuildWins();return}
+  if(e.target.closest('#edq')){W.push({img:'',cap:'',who:''});rebuildWins();const ts=$i('edwins').querySelectorAll('textarea[data-f=cap]');if(ts.length)ts[ts.length-1].focus()}
+});
+$i('edb').addEventListener('change',async e=>{
+  if(e.target.id!=='edfile')return;
+  const files=[...e.target.files];if(!files.length)return;
+  if(!assets){return msg("Uploads aren't available here.")}
+  for(const f of files){
+    msg('Uploading '+f.name+'...');
+    try{const r=await assets.upload(f);if(r&&okUrl(r.url))W.push({img:r.url,cap:'',who:''});else msg("Couldn't upload "+f.name)}
+    catch(err){msg("Couldn't upload "+f.name+(err&&err.message?': '+err.message:''));}
+  }
+  rebuildWins();msg('Added. Hit Save to publish.');
+});
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    const [u,a]=await Promise.all([window.claude.use('user'),window.claude.use('artifact')]);
+    if(!u||!a||!(await u.isOwner()))return;
+    art=a;owner=true;$i('edbtn').hidden=false;renderWins();
+    try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  }catch(e){}
+})();
+return{C,P,esc,apply};
+})();
+</script>
+<script data-gt>
+{
+const $=s=>document.querySelector(s);
+const r5=n=>Math.round(n/5)*5;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* split builder: Alec's real Coach RX templates, every exercise swappable within the same joint action */
+const EX={
+  lat:[['Cable lat pulldown','C'],['Close-grip lat pulldown','C'],['Neutral-grip lat pulldown','C'],['Single-arm cable pulldown','C'],['Kneeling single-arm pulldown','C'],['Selectorized lat pulldown machine','M'],['Plate-loaded lat pulldown','M'],['Iso-lateral lat pulldown','M'],['Assisted pull-up machine','M'],['Pull-up','B'],['Chin-up','B'],['Neutral-grip pull-up','B']],
+  row:[['Seated cable row','C'],['Close-grip seated cable row','C'],['Wide-grip seated cable row','C'],['Single-arm cable row','C'],['T-bar row machine','M'],['Chest-supported T-bar row','M'],['Seated row machine','M'],['Close-grip seated row machine','M'],['Iso-lateral row machine','M'],['Machine high row','M'],['Smith machine row','S'],['Chest-supported dumbbell row','F'],['One-arm dumbbell row','F'],['Barbell bent-over row','F'],['Pendlay row','F'],['Meadows row','F'],['Seal row','F'],['Inverted row','B']],
+  chest:[['Chest fly machine','M'],['Machine chest press','M'],['Iso-lateral chest press','M'],['Plate-loaded chest press','M'],['Cable fly','C'],['Seated cable fly','C'],['Cable crossover, high to low','C'],['Single-arm cable fly','C'],['Smith machine bench press','S'],['Barbell bench press','F'],['Dumbbell bench press','F'],['Dumbbell fly','F'],['Chest dips','B'],['Push-ups','B'],['Deficit push-ups','B']],
+  upper:[['Incline machine press','M'],['Iso-lateral incline press','M'],['Cable fly, low to high','C'],['Incline cable fly','C'],['Smith machine incline bench press','S'],['Incline dumbbell press','F'],['Incline barbell bench press','F'],['Incline dumbbell fly','F'],['Landmine press','F']],
+  press:[['Shoulder press machine','M'],['Iso-lateral shoulder press','M'],['Cable shoulder press','C'],['Smith machine shoulder press','S'],['Seated dumbbell shoulder press','F'],['Standing barbell overhead press','F'],['Seated barbell overhead press','F'],['Arnold press','F']],
+  side:[['Machine lateral raise','M'],['Cable lateral raise','C'],['Cable Y-raise','C'],['Cable upright row','C'],['Dumbbell lateral raise','F'],['Seated dumbbell lateral raise','F'],['Lean-away dumbbell lateral raise','F'],['Chest-supported lateral raise','F']],
+  tri:[['Tricep extension machine','M'],['Dip machine','M'],['Straight bar cable tricep pushdown','C'],['V-bar pushdown','C'],['Rope pushdown','C'],['Single-arm cable pushdown','C'],['Overhead cable extension, bar','C'],['Overhead cable extension, rope','C'],['Cable kickback','C'],['Smith machine JM press','S'],['Close-grip Smith bench press','S'],['EZ bar skull crusher','F'],['Dumbbell skull crusher','F'],['Overhead dumbbell extension','F'],['Close-grip bench press','F'],['Parallel bar dips','B'],['Bench dips','B']],
+  curl:[['Preacher curl machine','M'],['Bicep curl machine','M'],['Cable curl','C'],['Single-arm cable preacher curl','C'],['Bayesian cable curl','C'],['EZ bar preacher curl','F'],['Dumbbell preacher curl','F'],['EZ bar curl','F'],['Barbell curl','F'],['Dumbbell curl','F'],['Incline dumbbell curl','F'],['Spider curl','F'],['Concentration curl','F']],
+  hammer:[['Neutral-grip curl machine','M'],['Rope hammer curl','C'],['Reverse-grip cable curl','C'],['Dumbbell hammer curl','F'],['Cross-body hammer curl','F'],['Preacher hammer curl','F'],['Reverse EZ bar curl','F']],
+  abs:[['Ab crunch machine','M'],["Captain's chair knee raise",'M'],['Cable crunch','C'],['Weighted crunch','F'],['Decline sit-up','B'],['Hanging knee raise','B'],['Hanging leg raise','B'],['Reverse crunch','B'],['Ab wheel rollout','B']],
+  hinge:[['45-degree back extension','M'],['Hip thrust machine','M'],['Cable stiff-leg deadlift','C'],['Cable pull-through','C'],['Smith machine RDL','S'],['Smith machine good morning','S'],['Romanian deadlift','F'],['Dumbbell Romanian deadlift','F'],['Stiff-leg deadlift','F'],['Barbell hip thrust','F']],
+  squat:[['Leg press','M'],['Hack squat','M'],['Pendulum squat','M'],['V-squat machine','M'],['Belt squat','M'],['Single-leg leg press','M'],['Smith machine squat','S'],['Smith machine split squat','S'],['Barbell back squat','F'],['Front squat','F'],['Goblet squat','F'],['Dumbbell Bulgarian split squat','F'],['Walking lunges','F'],['Reverse lunges','F']],
+  ext:[['Leg extension machine','M'],['Single-leg leg extension','M'],['Sissy squat','B'],['Reverse Nordic','B']],
+  hcurl:[['Seated hamstring curl machine','M'],['Single-leg seated hamstring curl','M'],['Lying hamstring curl','M'],['Single-leg lying hamstring curl','M'],['Standing single-leg curl machine','M'],['Glute-ham raise','M'],['Cable standing leg curl','C'],['Nordic curl','B']],
+  calf:[['Leg press calf raise','M'],['Standing calf raise machine','M'],['Seated calf raise','M'],['Hack squat calf raise','M'],['Donkey calf raise machine','M'],['Smith machine calf raise','S'],['Single-leg dumbbell calf raise','F']],
+  add:[['Hip adduction machine','M'],['Cable hip adduction','C'],['Copenhagen side plank','B']]
+};
+const EQ={M:'Machines, any brand',C:'Cables',S:'Smith machine',F:'Free weights',B:'Bodyweight'};
+/* machine brands: real product names from each brand's commercial lines, grouped by the same movement slots */
+const BN={HS:'Hammer Strength',LF:'Life Fitness',CY:'Cybex',MX:'Matrix',PR:'Precor',TG:'Technogym',NA:'Nautilus',AT:'Atlantis',PA:'Panatta',HO:'Hoist'};
+const BR={
+  lat:{HS:['Iso-Lateral Front Lat Pulldown','Iso-Lateral Wide Pulldown','MTS Iso-Lateral Front Pulldown','Select Lat Pulldown'],LF:['Insignia Series Pulldown','Insignia Series Dual Axis Pulldown'],CY:['Eagle NX Lat Pulldown'],MX:['Ultra Diverging Lat Pulldown','Versa Diverging Lat Pulldown','Magnum Lat Pulldown'],PR:['Discovery Series Diverging Lat Pulldown','Discovery Series Lat Pulldown','Discovery Plate Loaded Pull Down','Resolute Diverging Lat Pulldown'],TG:['Selection 900 Lat Machine','Selection 900 Vertical Traction','Pure Strength Pulldown'],NA:['Leverage Lat Pull Down'],PA:['Fit Evo Lat Pulldown'],HO:['ROC-IT Lat Pulldown','ROC-IT Plate Loaded Lat Pulldown','Club Line Lat Pulldown']},
+  row:{HS:['Iso-Lateral Row','Iso-Lateral Low Row','Iso-Lateral High Row','Iso-Lateral D.Y. Row','T-Bar Row','Iso-Lateral T-Bar Row','MTS Iso-Lateral Row','MTS Iso-Lateral High Row','Select Seated Row'],LF:['Insignia Series Row'],CY:['Eagle NX Row'],MX:['Ultra Diverging Seated Row','Versa Diverging Seated Row'],PR:['Discovery Series Seated Row','Discovery Plate Loaded Seated Row','Discovery Plate Loaded Low Row'],TG:['Selection 900 Pulley','Selection 900 Upper Back','Pure Strength Low Row'],NA:['Inspiration Vertical Row'],AT:['Precision Vertical Row'],PA:['Fit Evo Horizontal Pull'],HO:['Club Line Mid Row']},
+  chest:{HS:['Iso-Lateral Bench Press','Iso-Lateral Horizontal Bench Press','Iso-Lateral Wide Chest Press','Iso-Lateral Decline Chest Press','Plate Loaded Super Fly','MTS Iso-Lateral Chest Press','Select Chest Press','Select Pectoral Fly','Select Pectoral Fly/Rear Deltoid'],LF:['Insignia Series Chest Press','Insignia Series Dual Axis Chest Press','Insignia Series Pectoral Fly/Rear Deltoid','Signature Series Pectoral Fly/Rear Deltoid'],CY:['Eagle NX Chest Press'],MX:['Ultra Converging Chest Press','Versa Converging Chest Press','Versa Pectoral Fly/Rear Delt'],PR:['Discovery Series Chest Press','Discovery Plate Loaded Chest Press'],TG:['Selection 900 Chest Press','Selection 900 Pectoral','Pure Strength Chest Press'],NA:['Inspiration Chest Press','Inspiration Pec Fly/Rear Deltoid','Leverage Chest Press','Leverage Decline Press'],AT:['Precision Seated Converging Chest Press','Precision Pec/Rear Delt Fly Combo','Precision Vertical Pec Fly','Flat Pec Fly'],PA:['Fit Evo Chest Press','Fit Evo Pec Deck Butterfly'],HO:['ROC-IT Chest Press','ROC-IT Plate Loaded Chest Press','Club Line Pec Fly/Rear Delt']},
+  upper:{HS:['Iso-Lateral Incline Press','Iso-Lateral Super Incline Press','MTS Iso-Lateral Incline Press'],PR:['Discovery Plate Loaded Incline Press'],NA:['Leverage Incline Press'],AT:['Incline Pec Fly'],PA:['Fit Evo Inclined Chest Press'],HO:['ROC-IT Plate Loaded Incline Chest Press']},
+  press:{HS:['Iso-Lateral Shoulder Press','MTS Iso-Lateral Shoulder Press','Select Shoulder Press'],LF:['Insignia Series Shoulder Press'],CY:['Eagle NX Overhead Press'],MX:['Ultra Converging Shoulder Press','Versa Converging Shoulder Press'],PR:['Discovery Series Shoulder Press','Discovery Plate Loaded Shoulder Press'],TG:['Selection 900 Shoulder Press','Pure Strength Shoulder Press'],NA:['Inspiration Shoulder Press'],AT:['Converging Shoulder Press'],PA:['Fit Evo Shoulder Press'],HO:['Club Line Shoulder Press']},
+  side:{HS:['Plate Loaded Lateral Raise','Select Lateral Raise'],LF:['Insignia Series Lateral Raise'],MX:['Ultra Lateral Raise'],AT:['Precision Standing Lateral Raise','Precision Seated Side/Rear Deltoid'],PA:['Fit Evo Shoulder Raise'],HO:['Club Line Lateral Raise']},
+  tri:{HS:['Plate Loaded Seated Dip','MTS Iso-Lateral Triceps Extension','Select Triceps Extension'],LF:['Insignia Series Triceps Extension','Insignia Series Triceps Press'],CY:['Eagle NX Arm Extension'],MX:['Versa Triceps Press'],PR:['Discovery Series Triceps Extension','Discovery Series Seated Dip'],TG:['Selection 900 Arm Extension'],AT:['Precision Overhead Triceps'],HO:['ROC-IT Seated Dip','ROC-IT Triceps Extension','Club Line Triceps Press']},
+  curl:{HS:['Plate Loaded Seated Biceps','MTS Iso-Lateral Biceps Curl','Select Biceps Curl'],LF:['Insignia Series Biceps Curl'],MX:['Versa Biceps Curl'],PR:['Discovery Series Biceps Curl','Resolute Biceps Curl'],TG:['Selection 900 Arm Curl','Pure Strength Biceps'],NA:['Leverage Biceps Curl'],AT:['Precision Standing Bicep Curl','Precision Biceps Isolator'],HO:['ROC-IT Biceps Curl','ROC-IT Plate Loaded Preacher Curl','Club Line Preacher Curl']},
+  abs:{HS:['Abdominal/Oblique Crunch','MTS Abdominal Crunch','Select Abdominal Crunch'],LF:['Insignia Series Abdominal'],CY:['Eagle NX Abdominal'],MX:['Versa Abdominal'],TG:['Selection 900 Abdominal Crunch'],NA:['Leverage Abdominal Crunch']},
+  hinge:{HS:['Plate Loaded Glute Drive','Glute Ham/Reverse Hyper','Select Hip and Glute'],LF:['Insignia Series Glute','Insignia Series Glute Bridge','Insignia Series Back Extension'],MX:['Versa Glute'],PR:['Discovery Series Glute Extension'],TG:['Selection 900 Hip Thrust','Selection 900 Lower Back'],NA:['Inspiration Back Extension'],AT:['Hip Thruster','Incline Hyper Extension'],PA:['Fit Evo Back Extension']},
+  squat:{HS:['Plate Loaded Linear Leg Press','Plate Loaded Hack Squat','Plate Loaded Pendulum-X Squat','Plate Loaded Belt Squat','Plate Loaded Super Squat Press','Plate Loaded Reverse V-Squat','Select Seated Leg Press'],LF:['Insignia Series Arc Leg Press','Insignia Series Seated Leg Press'],CY:['Eagle NX Leg Press'],MX:['Ultra Leg Press','Versa Leg Press/Calf Press'],PR:['Discovery Series Leg Press','Discovery Plate Loaded Angled Leg Press','Resolute Leg Press'],TG:['Selection 900 Leg Press'],NA:['Leverage Angled Leg Press'],PA:['Fit Evo Dual System Horizontal Leg Press','Fit Evo Inclined Leg Press'],HO:['ROC-IT Leg Press','ROC-IT Dual Action Leg Press','Club Line Leg Press']},
+  ext:{HS:['Iso-Lateral Leg Extension','MTS Iso-Lateral Leg Extension','Select Leg Extension'],LF:['Insignia Series Leg Extension'],CY:['Eagle NX Leg Extension'],MX:['Ultra Leg Extension','Versa Leg Extension/Leg Curl'],PR:['Discovery Series Leg Extension','Resolute Leg Extension'],TG:['Selection 900 Leg Extension'],HO:['Club Line Leg Extension']},
+  hcurl:{HS:['Iso-Lateral Leg Curl','Plate Loaded Kneeling Leg Curl','MTS Iso-Lateral Kneeling Leg Curl','Select Leg Curl','Plate Loaded Assisted Nordic Ham'],LF:['Insignia Series Seated Leg Curl','Insignia Series Leg Curl'],CY:['Eagle NX Leg Curl'],MX:['Ultra Seated Leg Curl','Versa Seated Leg Curl'],PR:['Discovery Series Seated Leg Curl','Discovery Series Prone Leg Curl','Resolute Seated Leg Curl','Resolute Prone Leg Curl'],TG:['Selection 900 Leg Curl','Selection 900 Prone Leg Curl'],NA:['Inspiration Seated Leg Curl'],AT:['Precision Standing Leg Curl','Kneeling Leg Curl'],PA:['Fit Evo Leg Curl'],HO:['Club Line Leg Curl']},
+  calf:{HS:['Plate Loaded Seated Calf Raise','Select Standing Calf','Select Horizontal Calf'],LF:['Insignia Series Calf Extension'],CY:['Eagle NX Calf'],MX:['Versa Leg Press/Calf Press'],PR:['Discovery Plate Loaded Calf Raise'],TG:['Selection 900 Standing Calf'],AT:['Precision Standing Calf','Precision Incline Calf Raise'],PA:['Fit Evo Calf'],HO:['ROC-IT Standing Calf Raise','ROC-IT Seated Calf Raise']},
+  add:{HS:['Select Hip Adduction'],LF:['Insignia Series Hip Adduction','Insignia Series Hip Abduction/Adduction'],CY:['Eagle NX Hip Abduction/Adduction'],MX:['Ultra Hip Adduction','Versa Hip Adductor/Abductor'],PR:['Discovery Series Inner Thigh','Resolute Inner Thigh'],TG:['Selection 900 Adductor'],PA:['Fit Evo Adductor/Abductor'],HO:['Club Line Inner/Outer Thigh']},
+  hammer:{}
+};
+let gymB=(store.get('ff-brands-v1')||[]).filter(b=>BN[b]);
+const saveB=()=>store.set('ff-brands-v1',gymB);
+const brandNames=s=>Object.entries(BR[s]||{}).flatMap(([b,l])=>l.map(n=>BN[b]+' '+n));
+
+const SLOT={
+  lat:{m:'Lats',j:'Shoulder adduction',k:'add'},
+  row:{m:'Upper back',j:'Shoulder extension',k:'ext'},
+  chest:{m:'Chest',j:'Horizontal adduction',k:'hadd'},
+  upper:{m:'Upper chest',j:'Shoulder flexion',k:'flex'},
+  press:{m:'Front delts',j:'Overhead press'},
+  side:{m:'Side delts',j:'Shoulder abduction',k:'abd'},
+  tri:{m:'Triceps',j:'Elbow extension',k:'elbext'},
+  curl:{m:'Biceps',j:'Elbow flexion',k:'elbflex'},
+  hammer:{m:'Biceps and forearms',j:'Elbow flexion, neutral grip',k:'elbflex'},
+  abs:{m:'Abs',j:'Spinal flexion'},
+  hinge:{m:'Hamstrings and glutes',j:'Hip extension (hinge)',k:'hipext'},
+  squat:{m:'Quads and glutes',j:'Knee and hip extension',k:'kneeext'},
+  ext:{m:'Quads',j:'Knee extension',k:'kneeext'},
+  hcurl:{m:'Hamstrings',j:'Knee flexion',k:'kneeflex'},
+  calf:{m:'Calves',j:'Ankle extension'},
+  add:{m:'Inner thighs',j:'Hip adduction'}
+};
+const LOWER=[['abs','Ab crunch machine'],['hinge','Romanian deadlift'],['ext','Leg extension machine'],['squat','Leg press'],['hcurl','Seated hamstring curl machine'],['calf','Leg press calf raise'],['add','Hip adduction machine']];
+const DAY={
+  'Upper':[['lat','Cable lat pulldown'],['row','Seated cable row'],['chest','Chest fly machine'],['upper','Smith machine incline bench press'],['row','T-bar row machine'],['press','Shoulder press machine'],['side','Cable lateral raise'],['tri','Straight bar cable tricep pushdown'],['curl','EZ bar preacher curl'],['hammer','Dumbbell hammer curl']],
+  'Lower':LOWER,
+  'Push':[['chest','Smith machine bench press'],['upper','Cable fly, low to high'],['press','Shoulder press machine'],['side','Cable lateral raise'],['tri','Straight bar cable tricep pushdown']],
+  'Pull':[['lat','Cable lat pulldown'],['row','Seated cable row'],['curl','EZ bar preacher curl'],['hammer','Dumbbell hammer curl'],['row','T-bar row machine']],
+  'Legs':LOWER,
+  'Full body':[['chest','Chest fly machine'],['chest','Smith machine bench press'],['press','Shoulder press machine'],['curl','EZ bar preacher curl'],['hammer','Dumbbell hammer curl'],['tri','Straight bar cable tricep pushdown'],['row','T-bar row machine'],['lat','Cable lat pulldown'],['row','Close-grip seated row machine'],['ext','Leg extension machine'],['hinge','Romanian deadlift'],['squat','Leg press'],['hcurl','Single-leg seated hamstring curl'],['add','Hip adduction machine'],['calf','Standing calf raise machine']]
+};
+const TPL={
+  '3':{name:'3-day full body',d:['Full body','Rest','Full body','Rest','Full body','Rest','Rest'],n:'Brand new, or slammed with school or work. The same full body workout three times a week.'},
+  '4':{name:'4-day upper/lower',d:['Upper','Lower','Rest','Upper','Lower','Rest','Rest'],n:'My default for clients. Both upper days are the same, same for lower. Start any day, just keep the order.'},
+  '5':{name:'5-day push/pull/legs + upper/lower',d:['Push','Pull','Legs','Rest','Upper','Lower','Rest'],n:'Push, pull and legs, a rest day, then upper and lower.'},
+  '6ul':{name:'6-day upper/lower',d:['Upper','Lower','Upper','Lower','Upper','Lower','Rest'],n:'What I run myself. Only move here once four days a week is automatic.'},
+  '6ppl':{name:'6-day push/pull/legs',d:['Push','Pull','Legs','Push','Pull','Legs','Rest'],n:'Push, pull, legs, twice through. Only move here once four days a week is automatic.'}
+};
+const saved=store.get('ff-split-v2')||{};
+let days=[3,4,5,6].includes(saved.days)?saved.days:4,six=saved.six==='ppl'?'ppl':'ul',sw=saved.sw&&typeof saved.sw==='object'?saved.sw:{},pick=null;
+const save=()=>store.set('ff-split-v2',{days,six,sw});
+const tkey=()=>days===6?'6'+six:String(days);
+const exOf=(d,j)=>{const [s,def]=DAY[d][j],v=sw[d+'|'+j];return v&&(EX[s].some(e=>e[0]===v)||brandNames(s).includes(v))?v:def};
+const grp=(label,names,cur)=>names.length?`<optgroup label="${label}">${names.map(n=>`<option ${n===cur?'selected':''}>${n}</option>`).join('')}</optgroup>`:'';
+const opts=(s,cur)=>{
+  const gen=q=>EX[s].filter(e=>e[1]===q).map(e=>e[0]);
+  const brands=Object.keys(BN).filter(b=>BR[s]&&BR[s][b]).map(b=>{const names=BR[s][b].map(n=>BN[b]+' '+n);return (!gymB.length||gymB.includes(b)||names.includes(cur))?grp(BN[b],names,cur):''}).join('');
+  return grp(EQ.M,gen('M'),cur)+brands+['C','S','F','B'].map(q=>grp(EQ[q],gen(q),cur)).join('');
+};
+const split=()=>{
+  const t=TPL[tkey()];
+  if(!pick||!t.d.includes(pick))pick=t.d.find(x=>x!=='Rest');
+  document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===days)));
+  $('#six').hidden=days!==6;
+  document.querySelectorAll('#six button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===six)));
+  try{grocRender()}catch(e){}
+  try{bdRender()}catch(e){}
+  $('#tname').textContent=t.name;$('#tnote').textContent=t.n;
+  $('#week').innerHTML=t.d.map((d,i)=>`<button type="button" class="day${d==='Rest'?' rest':''}" data-t="${d}" ${d==='Rest'?'disabled':''} aria-pressed="${d===pick}"><span>Day ${i+1}</span><b>${d}</b></button>`).join('');
+  const list=DAY[pick];
+  $('#dname').textContent=pick+' day';
+  $('#dmeta').textContent=`${list.length} exercises, ${list.length*2} hard sets`;
+  $('#ex').innerHTML=list.map(([s,def],j)=>{const cur=exOf(pick,j),S=SLOT[s];return `<li><div class="exm"><b>${S.m}</b></div><label class="sel"><select data-k="${pick}|${j}" data-def="${def}" aria-label="${S.m} exercise" class="${cur!==def?'sw':''}">${opts(s,cur)}</select></label><div class="exr"><b>2 sets</b>5 to 9 reps</div></li>`}).join('');
+};
+$('#brands').innerHTML=Object.entries(BN).map(([b,n])=>`<button type="button" data-b="${b}" aria-pressed="${gymB.includes(b)}">${n}</button>`).join('');
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;gymB=gymB.includes(k)?gymB.filter(x=>x!==k):[...gymB,k];b.setAttribute('aria-pressed',String(gymB.includes(k)));saveB();split()});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;save();split()});
+$('#six').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;six=b.dataset.s;save();split()});
+$('#week').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;pick=b.dataset.t;split()});
+$('#ex').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;if(s.value!==s.dataset.def)sw[s.dataset.k]=s.value;else delete sw[s.dataset.k];s.classList.toggle('sw',s.value!==s.dataset.def);save();bdRender()});
+$('#resetsw').addEventListener('click',()=>{sw={};save();split();bdRender();$('#copied').textContent='Swaps reset to the template.'});
+const splitText=()=>{const t=TPL[tkey()];return `${t.name}\n2 hard sets of 5 to 9 reps per exercise, to failure with good form, in this order.\n\n`+t.d.map((d,i)=>d==='Rest'?`Day ${i+1}: Rest (still hit your steps)`:`Day ${i+1}: ${d}\n`+DAY[d].map((x,j)=>`${j+1}. ${exOf(d,j)}, 2 x 5-9`).join('\n')).join('\n\n')};
+$('#copy').addEventListener('click',()=>{
+  const txt=splitText();
+  const ok=()=>{$('#copied').textContent='Copied. Paste it in your notes app.'},bad=()=>{$('#copied').textContent="Couldn't copy here. Screenshot it instead."};
+  try{navigator.clipboard.writeText(txt).then(ok,bad)}catch(e){bad()}
+});
+
+/* full split breakdown: sets per session, sets per muscle per week, frequency and focus, from the current template and swaps */
+const UPPERM=['Chest','Back','Front delts','Side delts','Rear delts','Biceps','Triceps'],LOWERM=['Quads','Hamstrings','Glutes','Calves','Inner thighs'];
+const PRIM={lat:'Back',row:'Back',chest:'Chest',upper:'Chest',press:'Front delts',side:'Side delts',tri:'Triceps',curl:'Biceps',hammer:'Biceps',abs:'Abs',hinge:'Hamstrings',squat:'Quads',ext:'Quads',hcurl:'Hamstrings',calf:'Calves',add:'Inner thighs'};
+const isPress=n=>/press|dip|push-up/i.test(n),isThrust=n=>/thrust|pull-through|glute/i.test(n);
+const hits=(s,n)=>{
+  let p=PRIM[s],x={};
+  if(s==='lat')x={Biceps:.5};
+  if(s==='row')x={Biceps:.5,'Rear delts':.5};
+  if(s==='chest'&&isPress(n))x={Triceps:.5,'Front delts':.5};
+  if(s==='upper')x=isPress(n)?{Triceps:.5,'Front delts':.5}:{'Front delts':.5};
+  if(s==='press')x={Triceps:.5,'Side delts':.5};
+  if(s==='hinge'){if(isThrust(n)){p='Glutes';x={Hamstrings:.5}}else x={Glutes:.5}}
+  if(s==='squat')x={Glutes:.5};
+  return {p,x};
+};
+const NOTE={
+  '3':'Every muscle gets trained three times a week in one long session. Great if you can only get in three days, but expect 60 to 90 minute workouts.',
+  '4':'Every muscle gets trained twice a week. Upper days are long and lean hard on back and arms. Lower days are quicker.',
+  '5':'Push, pull and legs once, then upper and lower once, so most muscles get hit twice a week from two different angles.',
+  '6ul':'Every muscle three times a week. The most total work of any template, so it only pays off if you can recover from it.',
+  '6ppl':'Every muscle twice a week with short, focused sessions. Each day only has 5 to 7 exercises.'
+};
+const bdRender=()=>{
+  const bd=$('#bd');if(!bd||bd.hidden)return;
+  const t=TPL[tkey()],train=t.d.filter(d=>d!=='Rest');
+  const dir={},ind={},freq={},seen=new Set();let total=0,ex=0;
+  train.forEach(d=>{const hitToday=new Set();DAY[d].forEach(([s],j)=>{const n=exOf(d,j),{p,x}=hits(s,n);dir[p]=(dir[p]||0)+2;hitToday.add(p);for(const m in x)ind[m]=(ind[m]||0)+2*x[m];total+=2;ex++});hitToday.forEach(m=>freq[m]=(freq[m]||0)+1)});
+  const types=[...new Set(train)];
+  const tm=sets=>`${r5(sets*2)} to ${r5(sets*3)} min`;
+  $('#bdname').textContent=t.name;
+  $('#bstats').innerHTML=[[train.length,'training days'],[ex,'exercises a week'],[total,'hard sets a week'],[Math.round(total/train.length),'hard sets a session, on average']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#bsess').innerHTML=types.map(d=>{const n=DAY[d].length,c=train.filter(x=>x===d).length;return `<tr><td>${d}</td><td data-l="Per week">${c}×</td><td data-l="Exercises">${n}</td><td data-l="Hard sets">${n*2}</td><td data-l="Rough time">${tm(n*2)}</td></tr>`}).join('');
+  const all=[...new Set([...Object.keys(dir),...Object.keys(ind)])].map(m=>({m,d:dir[m]||0,i:ind[m]||0,f:freq[m]||0})).sort((a,b)=>b.d-a.d||b.i-a.i);
+  const max=Math.max(...all.map(r=>r.d+r.i));
+  $('#bmus').innerHTML=all.map(r=>`<div class="bm"><span>${r.m}</span><i><em style="width:${r.d/max*100}%"></em><u style="width:${r.i/max*100}%"></u></i><b>${r.d}${r.i?`<small> +${r.i}</small>`:''}</b><span class="bf">${r.f?`${r.f}× a week`:'indirect only'}</span></div>`).join('');
+  const up=all.filter(r=>UPPERM.includes(r.m)).reduce((s,r)=>s+r.d,0),lo=all.filter(r=>LOWERM.includes(r.m)).reduce((s,r)=>s+r.d,0);
+  const top=all.filter(r=>r.d).slice(0,3).map(r=>`${r.m.toLowerCase()} (${r.d})`);
+  const none=all.filter(r=>!r.d&&r.i).map(r=>r.m.toLowerCase());
+  const ab=dir.Abs||0;
+  $('#bfocus').textContent=`Most of your direct sets go to ${top.slice(0,-1).join(', ')} and ${top[top.length-1]} a week. Upper body gets ${Math.round(up/total*100)}% of your weekly sets and lower body ${Math.round(lo/total*100)}%${ab?', and the rest is abs':''}.`;
+  const SRC={'rear delts':'rows','glutes':'squats and hinges','side delts':'shoulder presses','biceps':'rows and pulldowns','triceps':'presses','front delts':'presses','back':'other pulls','chest':'presses'};
+  const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' or '+a[a.length-1]:a[0];
+  $('#bflags').innerHTML=[NOTE[tkey()],none.length?`No exercise targets your ${lst(none)} directly. They still get indirect work: ${none.map(m=>`${m} from ${SRC[m]||'your compound lifts'}`).join(', ')}.`:'',total/train.length>24?'These are long sessions. Rest until you are ready, but keep your phone in your pocket between sets.':''].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+};
+$('#bdbtn').addEventListener('click',()=>{const bd=$('#bd'),open=bd.hidden;bd.hidden=!open;$('#bdbtn').setAttribute('aria-expanded',String(open));$('#bdbtn').textContent=open?'Hide split breakdown':'Full split breakdown';if(open){bdRender();bd.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+split();
+$('#send').addEventListener('click',()=>{
+  const txt='SPLIT\nHey Alec, here is my split from your page.\n\n'+splitText();
+  const ok=()=>{$('#smsg').textContent='Copied. Paste it in the DM that just opened.'},bad=()=>{$('#smsg').textContent="Couldn't copy here. Screenshot your split and send it in the DM."};
+  try{navigator.clipboard.writeText(txt).then(ok,bad)}catch(e){bad()}
+});
+}
+</script>
+</body>
+</html>
