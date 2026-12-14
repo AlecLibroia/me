@@ -24,6 +24,8 @@ p{margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--s2)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.apply{background:transparent;border-color:color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acct)}
+.btn.apply:hover{border-color:var(--acct)}
 .btn.pri:hover{background:#d4351f}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acct);outline-offset:3px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
@@ -213,6 +215,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acct);outline-offse
         <button class="btn" type="button" id="copy" data-k="copyBtn">Copy my results</button>
         <p class="msg" id="msg" role="status"></p>
         <p class="fine" data-k="fine">Send it over and I'll tell you which leak I'd fix first. It starts with STUCK so I know it came from here.</p>
+        <a class="btn apply" href="https://form.typeform.com/to/PFCk3wps" target="_blank" rel="noopener">Ready now? Apply for 1:1 coaching</a>
         <button class="link" type="button" id="redo" data-k="redo">Take it again</button>
       </div>
     </div>

@@ -40,12 +40,16 @@ h1 span{color:var(--mute)}
 .cta p{margin:0;color:var(--mute);max-width:52ch}
 footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--mute);font-size:14px}
 footer a{color:var(--ink)}
+.navr{display:flex;gap:8px}
+.ctab{display:flex;flex-wrap:wrap;gap:10px}
+.btn.big{min-height:52px;padding:0 24px;font-size:16px}
+@media(max-width:520px){.ctab{width:100%}.ctab .btn{flex:1 1 100%}}
 @media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav"><a class="brand" href="./">Alec Libroia</a><a class="btn" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener">DM me</a></nav>
+  <nav class="nav"><a class="brand" href="./">Alec Libroia</a><span class="navr"><a class="btn" href="https://form.typeform.com/to/PFCk3wps" target="_blank" rel="noopener">Apply</a><a class="btn" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener">DM me</a></span></nav>
   <header>
     <h1>Free tools. <span>Pick your problem.</span></h1>
     <p class="lede">Same stuff I use with my clients. No sign up, no email. Not sure what's off? Start with the troubleshooter.</p>
@@ -78,7 +82,7 @@ footer a{color:var(--ink)}
   </main>
   <section class="cta">
     <div><h2>Want me to just fix it?</h2><p>The tools show you where you're at. Coaching is me building the plan around you and keeping you on it.</p></div>
-    <a class="btn pri" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener">DM me on Instagram</a>
+    <div class="ctab"><a class="btn pri" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener">DM me on Instagram</a><a class="btn big" href="https://form.typeform.com/to/PFCk3wps" target="_blank" rel="noopener">Apply for 1:1 coaching</a></div>
   </section>
 </div>
 <footer><div class="wrap">Alec Libroia Coaching. <a href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener">@libroialiftscoaching</a>. General info, not medical advice.</div></footer>
