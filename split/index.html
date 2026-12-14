@@ -35,6 +35,8 @@ p{margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px/1 var(--text);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--s2)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.apply{background:transparent;border-color:color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acct)}
+.btn.apply:hover{border-color:var(--acct)}
 .btn.pri:hover{background:#d4351f}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acct);outline-offset:3px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
@@ -346,7 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </style>
 <section class="band coachsec" id="coach"><div class="wrap card ctab">
   <div><h2 data-k="ctaH">Want me to run it with you?</h2><p data-k="ctaP">This is the same split my clients run. The difference is I&#x27;m watching their form videos, telling them when to add weight, and changing things before they stall. And every change comes with the why, so you&#x27;re not just following orders.</p><ul><li data-k="cta1">A program built around your gym and your schedule</li><li data-k="cta2">Form videos reviewed, so I can tell you when you&#x27;re stopping short</li><li data-k="cta3">Weekly check-ins so you keep progressing</li><li data-k="cta4">Text me anytime, answered within 24 hours</li></ul></div>
-  <div class="acts"><a class="btn pri" id="send" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener" data-k="sendBtn">Send me your split</a><p class="smsg" id="smsg" role="status"></p><p class="fine" data-k="fine">Send it over and I&#x27;ll tell you what I&#x27;d change for you. It starts with SPLIT so I know it came from here.</p></div>
+  <div class="acts"><a class="btn pri" id="send" href="https://ig.me/m/libroialiftscoaching" target="_blank" rel="noopener" data-k="sendBtn">Send me your split</a><p class="smsg" id="smsg" role="status"></p><p class="fine" data-k="fine">Send it over and I&#x27;ll tell you what I&#x27;d change for you. It starts with SPLIT so I know it came from here.</p><a class="btn apply" href="https://form.typeform.com/to/PFCk3wps" target="_blank" rel="noopener">Ready now? Apply for 1:1 coaching</a></div>
 </div></section>
 <style>
 .foot2{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:14px}
