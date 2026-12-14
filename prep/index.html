@@ -779,15 +779,16 @@ const gplan=()=>{
   const vk=veg.length?galloc(veg,7*M,()=>1):[];
   veg.forEach((i,ix)=>{const g=gov[i.id]??100;add(i,g*vk[ix]/7);out[i.id]={base:g,lab:i.w==="frozen"?"frozen":"raw",buy:`about ${wt(g*vk[ix])}`,ed:gov[i.id]!=null}});
   const kP=prot.length?galloc(prot,7*M,i=>i.wt||1):[],kC=carb.length?galloc(carb,7*M,()=>1):[],kF=fats.length?galloc(fats,7*M,()=>1):[];
-  const dens=(i,key)=>i[key]/(i.u==="g"?100:1),amt=(i,need,key)=>gov[i.id]!=null?gov[i.id]:need?need/dens(i,key):0;
-  const daily=(arr,ks,need,key)=>{const t={P:0,C:0,F:0};arr.forEach((i,ix)=>{const q=amt(i,need,key),f=ks[ix]/7*(i.u==="g"?q/100:q);t.P+=i.P*f;t.C+=i.C*f;t.F+=i.F*f});return t};
-  const freeK=(arr,ks)=>arr.reduce((s,i,ix)=>s+(gov[i.id]==null?ks[ix]:0),0)/7;
-  const fixed=(arr,ks)=>{const ix=arr.map((i,n)=>n).filter(n=>gov[arr[n].id]!=null);return daily(ix.map(n=>arr[n]),ix.map(n=>ks[n]),0,"P")};
+  const dens=(i,key)=>i[key]/(i.u==="g"?100:1),amt=(i,need,key,uo=1)=>uo&&gov[i.id]!=null?gov[i.id]:need?need/dens(i,key):0;
+  const daily=(arr,ks,need,key,uo=1)=>{const t={P:0,C:0,F:0};arr.forEach((i,ix)=>{const q=amt(i,need,key,uo),f=ks[ix]/7*(i.u==="g"?q/100:q);t.P+=i.P*f;t.C+=i.C*f;t.F+=i.F*f});return t};
+  // Edits only change the food you edit. The rest are solved as if nothing was edited, so they don't shift.
+  const freeK=(arr,ks)=>arr.reduce((s,i,ix)=>s+ks[ix],0)/7;
+  const fixed=()=>({P:0,C:0,F:0});
   const fkP=freeK(prot,kP),fkC=freeK(carb,kC),fkF=freeK(fats,kF),oP=fixed(prot,kP),oC=fixed(carb,kC),oF=fixed(fats,kF);
   let pm=Math.max(8,(G.p-fx.P)/M),cm=Math.max(8,(G.c-fx.C)/M),fm=0,dP,dC,dF;
   for(let it=0;it<12;it++){
-    dP=daily(prot,kP,pm,"P");dC=daily(carb,kC,cm,"C");
-    const remF=G.f-fx.F-dP.F-dC.F-oF.F;fm=fkF&&remF/M>=3?remF/fkF:0;dF=daily(fats,kF,fm,"F");
+    dP=daily(prot,kP,pm,"P",0);dC=daily(carb,kC,cm,"C",0);
+    const remF=G.f-fx.F-dP.F-dC.F-oF.F;fm=fkF&&remF/M>=3?remF/fkF:0;dF=daily(fats,kF,fm,"F",0);
     if(fkP)pm=Math.max(5,(G.p-fx.P-dC.P-dF.P-oP.P)/fkP);
     if(fkC)cm=Math.max(5,(G.c-fx.C-dP.C-dF.C-oC.C)/fkC);
   }
@@ -845,7 +846,7 @@ const grocRender=()=>{
       if(pl.anyEd&&!pl.noC&&Math.abs(dC)>15)h+=`<p class="gwarn">Your edits put you about ${Math.abs(dC)} g ${dC>0?"over":"under"} on carbs. Change an amount or hit Auto.</p>`;
       if(!pl.noP&&dF>10)h+=`<p class="gwarn">About ${dF} g over on fat. Swap in a leaner protein like chicken breast, 96/4 beef or egg whites${pl.anyEd?", or lower an amount":""}.</p>`;
       if(!pl.noP&&!pl.noC&&pl.noF&&dF<-15)h+=note(`Your list is about ${-dF} g under your fat target. Fine if you're eating lean. To close it, pick a fattier protein like 93/7 beef or add one from the Fats tab.`);
-      if(gedit)h+=note(`Change any amount. Foods you don't change adjust to keep you on your macros. Hit Auto to undo.${gcustom?" These are for a normal-size meal. Smaller and bigger meals scale from them.":""}`);
+      if(gedit)h+=note(`Change any amount. Everything else stays the same, and your totals at the bottom update so you can see what it does to your day. Hit Auto to undo.${gcustom?" These are for a normal-size meal. Smaller and bigger meals scale from them.":""}`);
     }
     if(pl.ok&&gcustom&&!gedit){
       let t=`<div class="gtw2"><table class="gt"><thead><tr><th></th>${W.map((w,m)=>`<th>Meal ${m+1}<small>${SZL[gsizes[m]]}</small></th>`).join("")}</tr></thead><tbody>`;
