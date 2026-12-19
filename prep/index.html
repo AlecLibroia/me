@@ -306,7 +306,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </style>
 <style>
 .mi{margin-bottom:20px}
-.mdays{margin-top:14px;max-width:360px}
 .mif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
 .mical{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:52px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center}
 .mical span{font-size:12.5px;color:var(--mute)}
@@ -330,7 +329,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
     <div><label class="lab" for="mfi">Fat</label><div class="suf"><input id="mfi" type="number" inputmode="numeric" min="0" max="999"><span>g</span></div></div>
     <div class="mical"><span>Calories</span><b id="mical">0</b></div>
   </div>
-  <div class="mdays"><span class="lab" id="mdl">Lifting days a week</span><div class="seg" id="mdays" aria-labelledby="mdl"><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button></div></div>
   <p class="note" style="margin:12px 0 0"><span data-k="miNote">Example numbers are filled in. Put in yours.</span> <a class="go" href="../macros/" target="_blank" rel="noopener" data-k="miLink">Don&#x27;t know them? Get them from my macro calculator.</a></p>
 </div>
 
@@ -567,7 +565,7 @@ return{C,P,esc,apply};
 const $=s=>document.querySelector(s);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const r5=n=>Math.round(n/5)*5,fmt=n=>Math.round(n).toLocaleString('en-US');
-let units='us',days=4;
+let units='us';
 /* grocery list builder: ShopRite foods, grams per meal from the macros above, how to weigh each one */
 const GT={pr:"Protein",de:"Dairy & eggs",cb:"Carbs",fr:"Fruit",vg:"Veggies",ft:"Fats",fl:"Flavor",sn:"Snacks",gr:"Gear"};
 const SECS=["Meat","Seafood","Deli","Dairy","Produce","Bakery","Pantry","Frozen","Snacks","Buy once"];
@@ -773,7 +771,7 @@ const gplan=()=>{
   const fx={P:0,C:0,F:0},add=(i,q)=>{const f=i.u==="g"?q/100:q;fx.P+=i.P*f;fx.C+=i.C*f;fx.F+=i.F*f};
   let noAmt=0;
   by(gEX).forEach(i=>{const c=gov[i.id];if(c>0){add(i,c/7);out[i.id]={buy:cnt(i,c)}}else{noAmt++;out[i.id]={buy:""}}});
-  by(["pre"]).forEach(i=>{const c=gov[i.id]??5;add(i,c*days/7);out[i.id]={buy:c?cnt(i,c*days):""}});
+  by(["pre"]).forEach(i=>{const c=gov[i.id]??20;add(i,c/7);out[i.id]={buy:c?cnt(i,c):""}});
   if(!G.p)return {out,ok:0,noAmt};
   const prot=by(["p"]),carb=by(["c"]),fats=by(["f"]),veg=by(["v"]);
   const vk=veg.length?galloc(veg,7*M,()=>1):[];
@@ -828,8 +826,8 @@ const grocRender=()=>{
     if(gedit)h+=note("Add how many snacks and extras you'll buy this week so they count in your numbers. Meal amounts are changed in Each meal.");
     else if(pl.noAmt)h+=note("Snacks and extras aren't in your numbers until you add how many you'll buy. Tap Edit amounts.");
     h+=SECS.map(s=>{const its=items.filter(i=>i.a===s);if(!its.length)return"";return `<div class="gsec"><h5>${s}</h5>${its.map(i=>{const o=O[i.id]||{};
-      if(gedit&&(gEX.includes(i.k)||i.k==="pre")){const pre=i.k==="pre",v=pre?(gov[i.id]??5):(gov[i.id]||"");
-        return `<div class="gck2 ged"><span class="gcn">${i.n}</span><span class="gin"><input type="number" inputmode="numeric" min="0" step="1" data-id="${i.id}" value="${v}" placeholder="0" aria-label="${i.n}, how many ${pre?"per workout":"a week"}"><em>${pre?"per workout":plu(i,2)+" a week"}</em></span></div>`}
+      if(gedit&&(gEX.includes(i.k)||i.k==="pre")){const pre=i.k==="pre",v=pre?(gov[i.id]??20):(gov[i.id]||"");
+        return `<div class="gck2 ged"><span class="gcn">${i.n}</span><span class="gin"><input type="number" inputmode="numeric" min="0" step="1" data-id="${i.id}" value="${v}" placeholder="0" aria-label="${i.n}, how many a week"><em>${plu(i,2)} a week</em></span></div>`}
       return `<button type="button" class="gck2" data-id="${i.id}" aria-pressed="${gchk.has(i.id)}"><span class="gbox" aria-hidden="true"></span><span class="gcn">${i.n}</span><span class="gca">${o.buy||""}</span></button>`}).join("")}</div>`}).join("");
     $("#gout").innerHTML=h;
   }else{
@@ -911,20 +909,18 @@ const gclip=(txt,ok,bad)=>{try{navigator.clipboard.writeText(txt).then(ok,bad)}c
 $("#gcopy").addEventListener("click",()=>gclip(groceryText(),()=>{$("#gcopied").textContent="Copied. Paste it in your notes app."},()=>{$("#gcopied").textContent="Couldn't copy here. Screenshot it instead."}));
 const MK2='ff-prep-macros';
 const mm=store.get(MK2)||{p:180,c:280,f:60,u:'us',d:4};
-units=mm.u==='metric'?'metric':'us';days=[3,4,5,6].includes(mm.d)?mm.d:4;
-const dpress=()=>$('#mdays').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===days)));dpress();
+units=mm.u==='metric'?'metric':'us';
 $('#units').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===units)));
 $('#mpi').value=mm.p||'';$('#mci').value=mm.c||'';$('#mfi').value=mm.f||'';
 const mset=()=>{
   const v=id=>{const n=parseFloat($(id).value);return n>0&&n<1000?Math.round(n):0};
   G.p=v('#mpi');G.c=v('#mci');G.f=v('#mfi');G.cal=4*G.p+4*G.c+9*G.f;
   $('#mical').textContent=fmt(G.cal);
-  store.set(MK2,{p:G.p||'',c:G.c||'',f:G.f||'',u:units,d:days});
+  store.set(MK2,{p:G.p||'',c:G.c||'',f:G.f||'',u:units});
   grocRender();
 };
 ['#mpi','#mci','#mfi'].forEach(id=>$(id).addEventListener('input',mset));
 $('#units').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;units=b.dataset.u;$('#units').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mset()});
-$('#mdays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;dpress();mset()});
 mset();gtabs();
 $('#send').addEventListener('click',()=>{
   const txt='PREP\nHey Alec, here is my meal prep from your page.\n\nMacros: '+G.p+' g protein / '+G.c+' g carbs / '+G.f+' g fat ('+fmt(G.cal)+' cal)\n\n'+groceryText();
