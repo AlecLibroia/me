@@ -85,7 +85,7 @@ footer{color:var(--mute);font-size:13px;padding:28px 0 40px}
 <body>
 <div class="wrap">
   <nav class="nav"><a class="brand" href="../../">Alec Libroia <span>/ Applications</span></a>
-    <span class="navr"><a class="btn" href="../" target="_blank" rel="noopener">Open form</a><a class="btn" id="sheetBtn" href="#" target="_blank" rel="noopener" hidden>Open sheet</a><button class="btn" id="logout" type="button" hidden>Lock</button></span></nav>
+    <span class="navr"><a class="btn" href="../edit/">Edit form</a><a class="btn" href="../" target="_blank" rel="noopener">Open form</a><a class="btn" id="sheetBtn" href="#" target="_blank" rel="noopener" hidden>Open sheet</a><button class="btn" id="logout" type="button" hidden>Lock</button></span></nav>
 
   <section class="gate" id="gate" hidden>
     <h1>Application stats</h1>
@@ -159,11 +159,14 @@ const fmtAt = t => t ? new Date(t).toLocaleString('en-US', {month: 'short', day:
 const dur = s => !s ? '-' : s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60) + 's';
 let days = '30', data = null, fields = [];
 
-// Question titles + order come from the form page itself
-fetch('../').then(r => r.text()).then(html => {
+// Question titles + order: the published setup from the editor, else the one built into the form page
+const useCfg = cfg => { fields = cfg.fields.filter(f => f.type !== 'statement').map(f => ({id: f.id, title: f.title})); if (data) render(); };
+const fromPage = () => fetch('../').then(r => r.text()).then(html => {
   const m = html.match(/<script type="application\/json" id="formcfg">([\s\S]*?)<\/script>/);
-  if (m) { const cfg = JSON.parse(m[1]); fields = cfg.fields.filter(f => f.type !== 'statement').map(f => ({id: f.id, title: f.title})); if (data) render(); }
+  if (m) useCfg(JSON.parse(m[1]));
 }).catch(() => {});
+if (EP) fetch(EP + '?a=config').then(r => r.json()).then(r => { if (r && r.config && Array.isArray(r.config.fields)) useCfg(r.config); else fromPage(); }).catch(fromPage);
+else fromPage();
 
 const tip = $('#tip');
 function showTip(html, x, y, box) {

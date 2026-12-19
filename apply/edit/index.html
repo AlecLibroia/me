@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Form editor | Alec Libroia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--s1:#141416;--s2:#1d1d20;--line:#2a2a2f;--ink:#f4f4f2;--mute:#9d9da4;--acc:#e8412c;--acct:#ff6a55;--ok:#46c37b;--warn:#f2b33d;--disp:"Inter Tight",system-ui,sans-serif;--text:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 max(2vw,14px);border-bottom:1px solid var(--line);background:rgba(11,11,12,.94);backdrop-filter:blur(8px)}
+.brand{font:800 17px/1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--mute);font-weight:700}
+.acts{display:flex;align-items:center;gap:8px;min-width:0}
+.stat{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.dirty{color:var(--warn)}
+.stat.good{color:var(--ok)}
+.stat.bad{color:var(--acct)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 13px;border-radius:10px;font:600 14px/1 var(--text);text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--s1);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acct);border-color:var(--acct)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:30px;padding:0 10px;font-size:13px;border-radius:8px}
+.btn.dng{color:var(--acct)}
+.ib{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--s1);color:var(--mute);cursor:pointer;flex:none}
+.ib:hover{color:var(--ink);border-color:var(--mute)}
+.ib:disabled{opacity:.35;cursor:default}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr) 430px;min-height:calc(100vh - 60px)}
+.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-right:1px solid var(--line);padding:12px 10px 40px}
+.sh{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:16px 6px 6px}
+.sh:first-child{margin-top:4px}
+.sh button{border:0;background:none;color:var(--acct);font:600 12.5px var(--text);text-transform:none;letter-spacing:0;cursor:pointer;padding:2px 4px}
+.si{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 9px;border:1px solid transparent;border-radius:9px;background:none;color:#d6d6da;cursor:pointer;font-size:14px;line-height:1.3}
+.si:hover{background:var(--s1)}
+.si.on{background:var(--s2);border-color:var(--line);color:var(--ink)}
+.si em{flex:none;font-style:normal;color:var(--acct);font-weight:600;font-size:12.5px;min-width:16px}
+.si span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.si small{flex:none;color:var(--mute);font-size:11.5px}
+.main{padding:26px max(3vw,18px) 120px;min-width:0}
+.main>div{max-width:760px}
+.jump{display:none;width:100%;margin-bottom:18px}
+h1{font:800 28px/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 22px}
+.mh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mh .tg{color:var(--acct);font-weight:600;font-size:13px}
+.mact{display:flex;gap:6px}
+.f{display:block;margin:0 0 16px}
+.fl{display:block;font-size:13px;font-weight:600;color:#c9c9ce;margin-bottom:6px}
+.fh{display:block;color:var(--mute);font-size:12.5px;margin-top:5px}
+.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;outline:none;transition:border-color .12s}
+.in:focus{border-color:var(--acc)}
+textarea.in{resize:vertical;min-height:44px;line-height:1.45}
+select.in{padding:9px 10px;cursor:pointer}
+.in.sm{width:auto;min-width:0}
+.ck{display:flex;align-items:center;gap:10px;margin:0 0 14px;cursor:pointer;font-size:14.5px}
+.ck input{width:18px;height:18px;accent-color:var(--acc);flex:none;margin:0}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--s1);padding:16px;margin:0 0 14px}
+.card h3{font:700 16px/1.2 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+.chl{display:grid;gap:8px;margin-bottom:10px}
+.chr{display:flex;align-items:center;gap:8px}
+.chr kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:6px;color:var(--mute);font:600 12px var(--text);background:var(--bg)}
+.chr .in{flex:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.row>span{color:var(--mute);font-size:14px}
+.row .in{width:auto;flex:1 1 160px}
+.row .in.xs{flex:0 0 90px}
+.sum{display:block;color:#c9c9ce;font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rh b{font:700 15px var(--disp)}
+.ghost{border:1px dashed var(--line);border-radius:12px;padding:14px;color:var(--mute);text-align:center}
+.errs{border:1px solid rgba(232,65,44,.5);background:rgba(232,65,44,.1);border-radius:12px;padding:12px 14px;margin:0 0 16px;color:#ffd3cc;font-size:14px}
+.errs ul{margin:6px 0 0;padding-left:18px}
+.note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:13.5px;margin:0 0 16px;background:var(--s1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu{position:absolute;z-index:20;min-width:220px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#121214;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.menu button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;font-size:14px}
+.menu button:hover{background:var(--s2)}
+.menu button:disabled{opacity:.4;cursor:default}
+.pvw{position:sticky;top:60px;height:calc(100vh - 60px);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:16px 14px}
+.pvh{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:390px;margin-bottom:10px;color:var(--mute);font-size:13px}
+.phone{flex:1;width:100%;max-width:390px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--bg)}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+.hist{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist:last-child{border-bottom:0}
+.hist small{display:block;color:var(--mute)}
+.gate{max-width:460px;margin:12vh auto 0;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:24px}
+.gate h1{margin:0 0 8px}
+.gate .in{margin:16px 0 12px;height:46px}
+.gerr{color:var(--acct);font-size:14px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;padding:10px 14px;border-radius:12px;background:#1f1f22;border:1px solid var(--line);font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:1279px){.shell{grid-template-columns:240px minmax(0,1fr)}.pvw{display:none}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.jump{display:block}.top .stat{display:none}.grid2{grid-template-columns:1fr}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">Alec Libroia <span>/ Form editor</span></a>
+  <div class="acts">
+    <span class="stat" id="stat"></span>
+    <a class="btn" id="statsLink" href="../stats/">Stats</a>
+    <a class="btn" id="pvBtn" href="../?preview=1" target="_blank" rel="noopener">Preview</a>
+    <button class="btn pri" id="pub" type="button" disabled>Publish</button>
+  </div>
+</header>
+
+<section class="gate" id="gate" hidden>
+  <h1>Form editor</h1>
+  <p class="lead" id="gateMsg">Paste your dashboard key. It's in the Settings tab of your Google Sheet (same key as the stats page).</p>
+  <form id="gateForm"><input class="in" id="keyIn" type="password" autocomplete="current-password" placeholder="Dashboard key" aria-label="Dashboard key"><button class="btn pri" type="submit">Open editor</button></form>
+  <p class="gerr" id="gateErr" hidden></p>
+</section>
+
+<div class="shell" id="shell" hidden>
+  <aside class="side" id="side"></aside>
+  <main class="main"><div><select class="in jump" id="jump" aria-label="Jump to"></select><div id="main"></div></div></main>
+  <section class="pvw" id="pvw"><div class="pvh"><span>Live preview (your edits, nothing saved)</span><button class="btn sm" id="pvReload" type="button">Reload</button></div><div class="phone"><iframe id="pvf" title="Form preview"></iframe></div></section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="../endpoint.js"></script>
+<script>
+(() => {
+'use strict';
+const EP = String(window.APPLY_ENDPOINT || '').trim();
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const KK = 'apply-stats-key';
+const ls = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
+const sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const rid = p => p + Math.random().toString(36).slice(2, 7);
+const svg = d => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  up: svg('<path d="M6 15l6-6 6 6"/>'), down: svg('<path d="M6 9l6 6 6-6"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  copy: svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+  trash: svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')
+};
+const TYPES = [['choice', 'Multiple choice'], ['yesno', 'Yes / No'], ['text', 'Short text'], ['long', 'Long text'], ['email', 'Email'], ['phone', 'Phone number'], ['number', 'Number'], ['scale', 'Rating scale'], ['file', 'Photo / file upload'], ['statement', 'Statement (no answer)'], ['contact', 'Contact info']];
+const TL = Object.fromEntries(TYPES);
+const OPS = [['is', 'is'], ['is_not', 'is not'], ['contains', 'contains'], ['answered', 'is answered'], ['not_answered', 'is skipped'], ['gt', 'is more than'], ['lt', 'is less than']];
+const OPL = Object.fromEntries(OPS);
+const CC = ['US','CA','GB','IE','FR','DE','IT','ES','PT','NL','BE','CH','AT','SE','NO','DK','FI','PL','GR','AU','NZ','MX','BR','AR','CO','CL','IN','PK','PH','SG','JP','KR','AE','SA','IL','TR','EG','NG','ZA'];
+const DEF_CAL = 'https://calendly.com/aleclibroia/30min';
+const SRV = [
+  ['Notify email', 'email', 'Where new application alerts go. Blank = your Google account.'],
+  ['Send follow-up email to applicant', 'yesno', 'The "Got your application" email. Only for endings with the email turned on.'],
+  ['From name', 'text', 'Name people see on that email.'],
+  ['Follow-up subject', 'text', ''],
+  ['Follow-up message', 'area', 'Use {{first}} for their first name and {{booking}} for the booking link from their ending.'],
+  ['Block duplicate applications', 'yesno', 'Same email inside the window below gets the "already applied" screen.'],
+  ['Duplicate window (days)', 'num', ''],
+  ['Max responses', 'num', '0 = no limit. The form closes once it hits this many applications.'],
+  ['Close date', 'date', 'Form closes after this day. Blank = always open.'],
+  ['Closed message', 'area', 'Optional. Replaces the closed screen text when the form is closed.'],
+  ['Min seconds to submit', 'num', 'Anything faster is treated as a bot and ignored.'],
+  ['Webhook URL', 'text', 'Optional. Slack incoming webhook, Zapier or Make. Gets every new application.'],
+  ['Dashboard key', 'text', 'Your password for this editor and the stats page. At least 6 characters.']
+];
+
+let FID = 'coaching-app', DRAFTK = 'apply-draft:coaching-app';
+let published = null, pubVersion = 0, pubAt = 0, D = null, sel = {k: 'welcome'}, server = null, hist = null, errs = [];
+
+/* ---------- network ---------- */
+const key = () => ls.get(KK) || '';
+async function get(q) { const r = await fetch(EP + '?' + q + '&key=' + encodeURIComponent(key())); return r.json(); }
+async function post(body) {
+  const r = await fetch(EP, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({sid, key: key()}, body))});
+  return r.json();
+}
+async function inlineCfg() {
+  const html = await (await fetch('../')).text();
+  const m = html.match(/<script type="application\/json" id="formcfg">([\s\S]*?)<\/script>/);
+  return JSON.parse(m[1]);
+}
+const okCfg = c => !!(c && Array.isArray(c.fields) && c.fields.length && Array.isArray(c.endings) && c.endings.length && c.welcome);
+
+/* ---------- gate ---------- */
+function gate(msg, noForm) {
+  $('#shell').hidden = true; $('#gate').hidden = false; $('#pub').disabled = true;
+  $('#gateForm').hidden = !!noForm;
+  $('#gateErr').hidden = !msg; $('#gateErr').textContent = msg || '';
+  if (!noForm) setTimeout(() => $('#keyIn').focus(), 50);
+}
+$('#gateForm').onsubmit = e => { e.preventDefault(); const k = $('#keyIn').value.trim(); if (!k) return; ls.set(KK, k); boot(); };
+
+async function boot() {
+  if (!EP) return gate('Connect the Google Sheet first (the web app URL goes in apply/endpoint.js). Then this editor can publish.', true);
+  if (!key()) return gate();
+  $('#stat').textContent = 'Loading...';
+  try {
+    const [st, cf] = await Promise.all([get('a=settings'), fetch(EP + '?a=config').then(r => r.json())]);
+    if (!st.ok) { if (/key/i.test(st.error || '')) { ls.del(KK); return gate("That key didn't work. Check the Settings tab of your Sheet."); } throw new Error(st.error); }
+    server = st;
+    if (cf && okCfg(cf.config)) { published = cf.config; pubVersion = cf.version; pubAt = cf.savedAt; }
+    else { published = await inlineCfg(); pubVersion = 0; }
+    fill(published);
+    FID = published.id || 'coaching-app'; DRAFTK = 'apply-draft:' + FID;
+    let draft = null; try { draft = JSON.parse(ls.get(DRAFTK) || 'null'); } catch (e) {}
+    D = okCfg(draft) ? draft : clone(published);
+    fill(D);
+    $('#gate').hidden = true; $('#shell').hidden = false;
+    renderAll(); reloadPreview(true);
+  } catch (e) {
+    gate("Couldn't reach your Google Sheet. Check your connection and refresh.", true);
+  }
+}
+function fill(c) {
+  c.settings = c.settings || {}; c.logic = c.logic || []; c.hidden = c.hidden || [];
+  c.score = c.score || {rules: [], tags: [{min: 80, tag: 'Hot'}, {min: 50, tag: 'Warm'}, {min: 0, tag: 'Cold'}]};
+  c.score.rules = c.score.rules || []; c.score.tags = c.score.tags || [];
+  c.duplicate = c.duplicate || {title: 'Looks like you already applied', desc: "I've got your answers.", calendly: DEF_CAL};
+  c.closed = c.closed || {title: 'Applications are closed right now', desc: '', buttons: []};
+}
+
+/* ---------- state helpers ---------- */
+const dirty = () => !!D && JSON.stringify(D) !== JSON.stringify(published);
+let draftT;
+function changed(opts) {
+  clearTimeout(draftT); draftT = setTimeout(() => ls.set(DRAFTK, JSON.stringify(D)), 150);
+  status(); if (!opts || !opts.noSide) renderSide();
+  reloadPreview();
+}
+function status(msg, cls) {
+  const s = $('#stat');
+  if (msg) { s.textContent = msg; s.className = 'stat ' + (cls || ''); }
+  else if (dirty()) { s.textContent = 'Unpublished changes'; s.className = 'stat dirty'; }
+  else { s.textContent = pubVersion ? `Live: version ${pubVersion}` : 'Live: built-in version'; s.className = 'stat good'; }
+  $('#pub').disabled = !dirty();
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+function setPath(path, v) {
+  const ks = path.split('.'); let o = D;
+  for (let i = 0; i < ks.length - 1; i++) { const k = ks[i]; if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; }
+  const last = ks[ks.length - 1];
+  if (v === undefined) { if (Array.isArray(o)) o.splice(+last, 1); else delete o[last]; } else o[last] = v;
+}
+function getPath(path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), D); }
+const qLabel = f => f ? (f.short || f.title || f.id) : '(deleted question)';
+const fIdx = id => D.fields.findIndex(f => f.id === id);
+const ansFields = () => D.fields.filter(f => f.type !== 'statement');
+function condFields() {
+  const out = [];
+  D.fields.forEach(f => { if (f.type === 'contact') (f.fields || []).forEach(s => out.push({id: s.id, title: s.label, type: s.type})); else if (f.type !== 'statement') out.push({id: f.id, title: f.short || f.title, type: f.type, choices: f.choices, min: f.min, max: f.max}); });
+  return out;
+}
+
+/* ---------- small builders ---------- */
+const fld = (label, inner, help) => `<label class="f"><span class="fl">${label}</span>${inner}${help ? `<span class="fh">${help}</span>` : ''}</label>`;
+const txt = (p, ph, extra) => `<input class="in" data-p="${p}" value="${esc(getPath(p) || '')}" placeholder="${esc(ph || '')}" ${extra || ''}>`;
+const area = (p, ph, rows) => `<textarea class="in" data-p="${p}" rows="${rows || 2}" placeholder="${esc(ph || '')}">${esc(getPath(p) || '')}</textarea>`;
+const num = (p, extra) => `<input class="in xs" type="number" data-p="${p}" data-t="num" value="${esc(getPath(p) == null ? '' : getPath(p))}" ${extra || ''}>`;
+const chk = (p, label, rr) => `<label class="ck"><input type="checkbox" data-p="${p}" data-t="bool"${getPath(p) ? ' checked' : ''}${rr ? ' data-rr="1"' : ''}><span>${label}</span></label>`;
+const pick = (p, val, opts, rr, extra) => `<select class="in" data-p="${p}"${rr ? ' data-rr="1"' : ''} ${extra || ''}>${opts.map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(val == null ? '' : val) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+
+/* ---------- sidebar ---------- */
+function navItems() {
+  const items = [['h', 'Form'], ['welcome', 'Welcome screen'], ['h', 'Questions', 'q-add']];
+  D.fields.forEach((f, i) => items.push(['q:' + i, f.title || '(no text)', TL[f.type] || f.type, i]));
+  items.push(['h', 'Endings', 'end-add']);
+  D.endings.forEach((e, i) => items.push(['end:' + i, e.title || '(no title)', i === 0 ? 'Default' : '']));
+  items.push(['dup', 'Already applied screen', ''], ['closed', 'Form closed screen', '']);
+  items.push(['h', 'Workflow'], ['logic', 'Logic', D.logic.length + ' rule' + (D.logic.length === 1 ? '' : 's')], ['score', 'Lead scoring', '']);
+  items.push(['h', 'Setup'], ['server', 'Emails and limits', ''], ['extras', 'Tracking and extras', ''], ['history', 'Version history', '']);
+  return items;
+}
+const selKey = () => sel.k === 'q' || sel.k === 'end' ? sel.k + ':' + sel.i : sel.k;
+function renderSide() {
+  const cur = selKey();
+  let n = 0;
+  const sideHtml = navItems().map(it => {
+    if (it[0] === 'h') return `<div class="sh">${it[1]}${it[2] ? `<button type="button" data-a="${it[2]}">+ Add</button>` : ''}</div>`;
+    const isQ = it[0].indexOf('q:') === 0, f = isQ ? D.fields[it[3]] : null;
+    const numTxt = isQ && f.type !== 'statement' ? ++n : '';
+    return `<button type="button" class="si${it[0] === cur ? ' on' : ''}" data-go="${it[0]}">${isQ ? `<em>${numTxt}</em>` : ''}<span>${esc(it[1])}</span>${it[2] ? `<small>${esc(it[2])}</small>` : ''}</button>`;
+  }).join('');
+  // Only touch the DOM when something visible changed, so a click on the sidebar never lands on a replaced button.
+  if ($('#side')._h !== sideHtml) { $('#side').innerHTML = sideHtml; $('#side')._h = sideHtml; }
+  n = 0;
+  const jumpHtml = navItems().filter(it => it[0] !== 'h').map(it => {
+    const isQ = it[0].indexOf('q:') === 0;
+    return `<option value="${it[0]}"${it[0] === cur ? ' selected' : ''}>${isQ ? 'Question ' + (++n) + ': ' : ''}${esc(String(it[1]).slice(0, 60))}</option>`;
+  }).join('');
+  if ($('#jump')._h !== jumpHtml) { $('#jump').innerHTML = jumpHtml; $('#jump')._h = jumpHtml; }
+}
+function go(k) {
+  const [a, b] = k.split(':');
+  sel = b != null ? {k: a, i: +b} : {k: a};
+  if (sel.k === 'q' && !D.fields[sel.i]) sel = {k: 'welcome'};
+  if (sel.k === 'end' && !D.endings[sel.i]) sel = {k: 'welcome'};
+  renderSide(); renderMain(); reloadPreview(true);
+  if (innerWidth < 861) scrollTo(0, 0);
+}
+
+/* ---------- main panel ---------- */
+function renderAll() { renderSide(); renderMain(); status(); }
+function renderMain() {
+  const m = $('#main');
+  const errBox = errs.length ? `<div class="errs"><b>Fix these before publishing:</b><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : '';
+  let h = '';
+  if (sel.k === 'welcome') h = `<h1>Welcome screen</h1><p class="lead">The first thing people see.</p>` +
+    fld('Title', area('welcome.title', '', 2)) + fld('Description', area('welcome.desc', '', 2)) + fld('Button text', txt('welcome.button', 'Get started'));
+  else if (sel.k === 'q') h = qPanel(sel.i);
+  else if (sel.k === 'end') h = endPanel('endings.' + sel.i, {i: sel.i});
+  else if (sel.k === 'dup') h = endPanel('duplicate', {dup: true});
+  else if (sel.k === 'closed') h = endPanel('closed', {closed: true});
+  else if (sel.k === 'logic') h = logicPanel();
+  else if (sel.k === 'score') h = scorePanel();
+  else if (sel.k === 'server') h = serverPanel();
+  else if (sel.k === 'extras') h = extrasPanel();
+  else if (sel.k === 'history') h = histPanel();
+  m.innerHTML = errBox + h;
+  if (sel.k === 'history' && !hist) loadHist();
+}
+
+function qPanel(i) {
+  const f = D.fields[i], p = 'fields.' + i, hasContact = D.fields.some((x, j) => x.type === 'contact' && j !== i);
+  const n = D.fields.slice(0, i + 1).filter(x => x.type !== 'statement').length;
+  let h = `<div class="mh"><span class="tg">${f.type === 'statement' ? 'Statement' : 'Question ' + n} &middot; ${esc(TL[f.type] || f.type)}</span><div class="mact">
+    <button class="ib" type="button" data-a="q-up" title="Move up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${I.up}</button>
+    <button class="ib" type="button" data-a="q-dn" title="Move down" aria-label="Move down"${i === D.fields.length - 1 ? ' disabled' : ''}>${I.down}</button>
+    <button class="ib" type="button" data-a="q-dup" title="Duplicate" aria-label="Duplicate"${f.type === 'contact' ? ' disabled' : ''}>${I.copy}</button>
+    <button class="ib" type="button" data-a="q-del" title="Delete" aria-label="Delete"${D.fields.length < 2 ? ' disabled' : ''}>${I.trash}</button></div></div>`;
+  h += fld('Question type', `<select class="in" data-a-change="q-type">${TYPES.map(t => `<option value="${t[0]}"${t[0] === f.type ? ' selected' : ''}${t[0] === 'contact' && hasContact ? ' disabled' : ''}>${t[1]}</option>`).join('')}</select>`);
+  h += fld(f.type === 'statement' ? 'Text' : 'Question', area(p + '.title', 'Type your question', 2));
+  h += fld('Description (optional)', area(p + '.desc', 'Small text under the question', 2));
+  if (f.type !== 'statement' && f.type !== 'contact') h += fld('Short label (optional)', txt(p + '.short', 'Example: Goal'), 'Used in your alert emails, Calendly notes and the dashboard.');
+  if (f.type !== 'statement' && f.type !== 'contact') h += chk(p + '.required', 'Required (they can\'t skip it)');
+  if (f.type === 'choice') {
+    h += `<div class="card"><h3>Answer options</h3><div class="chl">` + (f.choices || []).map((c, j) => `<div class="chr"><kbd>${LET[j] || ''}</kbd><input class="in" data-p="${p}.choices.${j}" data-choice="${j}" value="${esc(c)}">
+      <button class="ib" type="button" data-a="ch-up" data-j="${j}" aria-label="Move option up"${j === 0 ? ' disabled' : ''}>${I.up}</button>
+      <button class="ib" type="button" data-a="ch-dn" data-j="${j}" aria-label="Move option down"${j === f.choices.length - 1 ? ' disabled' : ''}>${I.down}</button>
+      <button class="ib" type="button" data-a="ch-del" data-j="${j}" aria-label="Delete option"${f.choices.length < 2 ? ' disabled' : ''}>${I.x}</button></div>`).join('') +
+      `</div><button class="btn sm" type="button" data-a="ch-add">+ Add option</button></div>` + chk(p + '.multi', 'Let them pick more than one');
+  }
+  if (['text', 'long', 'email', 'phone', 'number'].includes(f.type)) h += fld('Placeholder (optional)', txt(p + '.placeholder', 'Type your answer here...'));
+  if (f.type === 'scale') h += `<div class="grid2">${fld('Lowest number', num(p + '.min'))}${fld('Highest number', num(p + '.max'))}${fld('Label for the low end', txt(p + '.left', 'Not likely'))}${fld('Label for the high end', txt(p + '.right', 'Very likely'))}</div>`;
+  if (f.type === 'file') h += `<div class="grid2">${fld('Allowed files', pick(p + '.accept', f.accept || 'image/*', [['image/*', 'Photos only'], ['image/*,application/pdf', 'Photos and PDFs']]))}${fld('Max files', num(p + '.maxFiles', 'min="1" max="10"'))}</div><div class="note">Uploads go to a "Coaching application uploads" folder in your Google Drive. Up to 10 MB each.</div>`;
+  if (f.type === 'contact') h += `<div class="card"><h3>Fields</h3>` + (f.fields || []).map((s, j) => `<div class="row"><span style="min-width:88px">${esc({first: 'First name', last: 'Last name', phone: 'Phone', email: 'Email'}[s.role] || s.type)}</span><input class="in" data-p="${p}.fields.${j}.label" value="${esc(s.label)}" aria-label="Label"><input class="in" data-p="${p}.fields.${j}.placeholder" value="${esc(s.placeholder || '')}" placeholder="Placeholder" aria-label="Placeholder"><label class="ck" style="margin:0"><input type="checkbox" data-p="${p}.fields.${j}.required" data-t="bool"${s.required ? ' checked' : ''}><span>Required</span></label></div>`).join('') + `<div class="note" style="margin:6px 0 0">Email is what blocks repeat applications and gets the follow-up email, so keep it required.</div></div>`;
+  h += fld('Button text (optional)', txt(p + '.button', f.type === 'statement' ? 'Continue' : 'OK'));
+  const rules = D.logic.map((r, n2) => [r, n2]).filter(x => x[0].after === f.id);
+  h += `<div class="card"><h3>Logic after this question</h3>${rules.length ? rules.map(x => `<span class="sum">Rule ${x[1] + 1}: ${esc(ruleSum(x[0]))}</span>`).join('') : '<p class="lead" style="margin:0 0 10px">None. Everyone goes to the next question.</p>'}<button class="btn sm" type="button" data-a="rule-add-here">+ Add logic for this question</button> <button class="btn sm" type="button" data-go="logic">Open all logic</button></div>`;
+  return h;
+}
+
+function endPanel(p, o) {
+  const e = getPath(p);
+  let h = o.dup ? `<h1>Already applied screen</h1><p class="lead">Shown when someone applies again with the same email inside your duplicate window.</p>` :
+    o.closed ? `<h1>Form closed screen</h1><p class="lead">Shown when you hit your max responses or close date (set those in Emails and limits).</p>` :
+    `<div class="mh"><span class="tg">Ending ${o.i + 1}${o.i === 0 ? ' &middot; Default, everyone lands here unless logic says otherwise' : ''}</span><div class="mact">
+      <button class="ib" type="button" data-a="end-up" aria-label="Move up"${o.i === 0 ? ' disabled' : ''}>${I.up}</button>
+      <button class="ib" type="button" data-a="end-dn" aria-label="Move down"${o.i === D.endings.length - 1 ? ' disabled' : ''}>${I.down}</button>
+      <button class="ib" type="button" data-a="end-del" aria-label="Delete"${D.endings.length < 2 ? ' disabled' : ''}>${I.trash}</button></div></div>`;
+  h += fld('Title', area(p + '.title', '', 2), o.dup || o.closed ? '' : 'Use {{first}} to drop in their first name.');
+  h += fld('Description', area(p + '.desc', '', 2));
+  if (!o.closed) {
+    h += `<label class="ck"><input type="checkbox" data-a-change="cal-toggle"${e.calendly ? ' checked' : ''}><span>Show your booking calendar</span></label>`;
+    if (e.calendly != null) h += fld('Calendly link', txt(p + '.calendly', DEF_CAL), 'Their name, email and answers get filled in for you.');
+  }
+  h += `<div class="card"><h3>Buttons</h3>` + (e.buttons || []).map((b, j) => `<div class="row"><input class="in" data-p="${p}.buttons.${j}.label" value="${esc(b.label)}" placeholder="Button text" aria-label="Button text"><input class="in" data-p="${p}.buttons.${j}.href" value="${esc(b.href)}" placeholder="https://... or ../" aria-label="Button link"><button class="ib" type="button" data-a="btn-del" data-j="${j}" aria-label="Delete button">${I.x}</button></div>`).join('') +
+    `<button class="btn sm" type="button" data-a="btn-add">+ Add button</button><span class="fh">Tip: ../ goes to your free tools page. https://ig.me/m/libroialiftscoaching opens your DMs.</span></div>`;
+  if (!o.dup && !o.closed) {
+    h += fld('Send them to a link instead (optional)', txt(p + '.redirect', 'https://...'), 'They see this screen for a couple of seconds, then go to this link.');
+    h += chk(p + '.followUp', 'Send the "Got your application" email to people who land here');
+  }
+  return h;
+}
+
+function opsFor(t) { return OPS.filter(o => /^(gt|lt)$/.test(o[0]) ? /number|scale/.test(t) : true); }
+function valueCtl(path, cf, val) {
+  if (cf && (cf.type === 'choice' || cf.type === 'yesno' || cf.type === 'scale')) {
+    let opts = cf.type === 'yesno' ? ['Yes', 'No'] : cf.type === 'scale' ? Array.from({length: (cf.max == null ? 10 : cf.max) - (cf.min == null ? 1 : cf.min) + 1}, (_, k) => String((cf.min == null ? 1 : cf.min) + k)) : (cf.choices || []);
+    if (val && !opts.includes(val)) opts = [val].concat(opts);
+    return pick(path, val, [['', 'Pick an answer']].concat(opts.map(o => [o, o])));
+  }
+  return `<input class="in" data-p="${path}" value="${esc(val || '')}" placeholder="Value">`;
+}
+function ruleSum(r) {
+  const cf = condFields(), nm = id => { const x = cf.find(c => c.id === id); return x ? x.title : '(missing question)'; };
+  const conds = (r.if || []).map(c => `${nm(c.field)} ${OPL[c.op || 'is'] || c.op}${/answered/.test(c.op || '') ? '' : ` "${c.value || ''}"`}`);
+  const then = [];
+  if (r.goto) then.push(r.goto === 'end' ? 'end the form' : `jump to "${qLabel(D.fields[fIdx(r.goto)])}"`);
+  if (r.ending) { const e = D.endings.find(x => x.id === r.ending); then.push(`show the "${e ? e.title : '(missing ending)'}" ending`); }
+  return `After "${qLabel(D.fields[fIdx(r.after)])}": if ${conds.join(r.match === 'any' ? ' OR ' : ' AND ') || '(no conditions)'}, ${then.join(' and ') || 'do nothing'}.`;
+}
+function logicPanel() {
+  const cf = condFields(), qOpts = D.fields.map((f, i) => [f.id, `${i + 1}. ${qLabel(f)}`]);
+  let h = `<h1>Logic</h1><p class="lead">Skip questions or send people to a different ending based on what they answer. Rules run top to bottom.</p>`;
+  if (!D.logic.length) h += `<div class="ghost">No logic yet. Everyone sees every question and lands on your default ending.</div><br>`;
+  D.logic.forEach((r, n) => {
+    const p = 'logic.' + n, ai = fIdx(r.after);
+    const gotoOpts = [['', 'the next question (normal)']].concat(D.fields.map((f, i) => [f.id, `${i + 1}. ${qLabel(f)}`]).filter((x, i) => i > ai)).concat([['end', 'the end (submit now)']]);
+    h += `<div class="card"><div class="rh"><b>Rule ${n + 1}</b><span><button class="ib" type="button" data-a="rule-up" data-n="${n}" aria-label="Move rule up"${n === 0 ? ' disabled' : ''}>${I.up}</button> <button class="ib" type="button" data-a="rule-del" data-n="${n}" aria-label="Delete rule">${I.trash}</button></span></div>
+      <span class="sum">${esc(ruleSum(r))}</span>
+      <div class="row"><span>After</span>${pick(p + '.after', r.after, qOpts, true)}</div>
+      <div class="row"><span>If</span>${pick(p + '.match', r.match || 'all', [['all', 'all'], ['any', 'any']], true, 'style="flex:0 0 80px"')}<span>of these are true:</span></div>` +
+      (r.if || []).map((c, j) => {
+        const cp = p + '.if.' + j, fx = cf.find(x => x.id === c.field);
+        return `<div class="row">${pick(cp + '.field', c.field, [['', 'Pick a question']].concat(cf.map(x => [x.id, x.title])), true)}${pick(cp + '.op', c.op || 'is', opsFor(fx ? fx.type : ''), true, 'style="flex:0 0 150px"')}${/answered/.test(c.op || '') ? '' : valueCtl(cp + '.value', fx, c.value)}<button class="ib" type="button" data-a="cond-del" data-n="${n}" data-j="${j}" aria-label="Remove condition">${I.x}</button></div>`;
+      }).join('') +
+      `<button class="btn sm" type="button" data-a="cond-add" data-n="${n}">+ Add condition</button><br><br>
+      <div class="row"><span>Then go to</span>${pick(p + '.goto', r.goto || '', gotoOpts, true)}</div>
+      <div class="row"><span>And show ending</span>${pick(p + '.ending', r.ending || '', [['', '(no change)']].concat(D.endings.map(e => [e.id, e.title || e.id])), true)}</div></div>`;
+  });
+  return h + `<button class="btn" type="button" data-a="rule-add">+ Add rule</button>`;
+}
+
+function scorePanel() {
+  const cf = condFields(), sc = D.score;
+  const max = sc.rules.reduce((a, r) => a + (Number(r.pts) || 0), 0);
+  let h = `<h1>Lead scoring</h1><p class="lead">Give points for answers. Each application gets a score and a tag (Hot, Warm, Cold) in your Sheet, alert email and dashboard. Highest possible score right now: <b>${max}</b>.</p><div class="card"><h3>Points</h3>`;
+  h += sc.rules.map((r, j) => {
+    const p = 'score.rules.' + j, fx = cf.find(x => x.id === r.field), op = r.answered ? 'answered' : (r.op || 'is');
+    return `<div class="row">${pick(p + '.field', r.field, [['', 'Pick a question']].concat(cf.map(x => [x.id, x.title])), true)}<select class="in" data-a-change="score-op" data-j="${j}" style="flex:0 0 150px">${opsFor(fx ? fx.type : '').map(o => `<option value="${o[0]}"${o[0] === op ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>${op === 'answered' || op === 'not_answered' ? '' : valueCtl(p + '.value', fx, r.value)}<span>=</span>${num(p + '.pts', 'aria-label="Points"')}<span>pts</span><button class="ib" type="button" data-a="score-del" data-j="${j}" aria-label="Remove">${I.x}</button></div>`;
+  }).join('') + `<button class="btn sm" type="button" data-a="score-add">+ Add points</button></div>`;
+  h += `<div class="card"><h3>Tags</h3><p class="lead" style="margin:0 0 10px">Highest match wins.</p>` + sc.tags.map((t, j) => `<div class="row"><input class="in" data-p="score.tags.${j}.tag" value="${esc(t.tag)}" aria-label="Tag name"><span>at</span>${num('score.tags.' + j + '.min', 'aria-label="Minimum points"')}<span>points or more</span><button class="ib" type="button" data-a="tag-del" data-j="${j}" aria-label="Remove tag">${I.x}</button></div>`).join('') +
+    `<button class="btn sm" type="button" data-a="tag-add">+ Add tag</button></div>`;
+  return h;
+}
+
+function serverPanel() {
+  if (!server) return '<p class="lead">Loading...</p>';
+  const v = l => { const r = server.settings.find(x => x.label === l); return r ? r.value : ''; };
+  let h = `<h1>Emails and limits</h1><div class="note">These save straight to the Settings tab of your <a href="${esc(server.sheet)}" target="_blank" rel="noopener">Google Sheet</a> when you hit Save settings. They don't need Publish.</div><div id="srv">`;
+  SRV.forEach(([label, type, help]) => {
+    const val = v(label), a = `data-s="${esc(label)}"`;
+    let ctl;
+    if (type === 'yesno') ctl = `<select class="in" ${a}><option${/^y/i.test(String(val)) ? ' selected' : ''}>Yes</option><option${/^y/i.test(String(val)) ? '' : ' selected'}>No</option></select>`;
+    else if (type === 'area') ctl = `<textarea class="in" rows="${label === 'Follow-up message' ? 6 : 2}" ${a}>${esc(val)}</textarea>`;
+    else if (type === 'num') ctl = `<input class="in xs" type="number" min="0" ${a} value="${esc(val)}">`;
+    else if (type === 'date') ctl = `<input class="in" type="date" ${a} value="${esc(val)}" style="max-width:220px">`;
+    else ctl = `<input class="in" ${type === 'email' ? 'type="email" ' : ''}${a} value="${esc(val)}">`;
+    h += fld(esc(label), ctl, esc(help));
+  });
+  return h + `</div><button class="btn pri" type="button" data-a="srv-save">Save settings</button>`;
+}
+
+function extrasPanel() {
+  return `<h1>Tracking and extras</h1><p class="lead">These go live when you Publish.</p>` +
+    fld('Form name', txt('title', '1:1 Coaching Application')) +
+    fld('Link tags to save (hidden fields)', `<input class="in" data-p="hidden" data-t="csv" value="${esc((D.hidden || []).join(', '))}">`, 'Comma separated. Add them to the form link and they get saved with each application, like .../apply/?src=split. src also shows up as the source on your dashboard.') +
+    fld('Default phone country', pick('settings.phoneCountry', D.settings.phoneCountry || 'US', CC.map(c => [c, c]))) +
+    fld('Remember unfinished answers for (days)', num('settings.resumeDays', 'min="0" max="60"'), 'If someone leaves halfway, they can pick up where they left off on the same phone.') +
+    fld('Meta Pixel ID (optional)', txt('settings.metaPixel', 'Numbers only'), 'Fires PageView, ApplicationStart, Lead (on submit) and Schedule (on booking).') +
+    fld('Google Analytics 4 ID (optional)', txt('settings.ga4', 'G-XXXXXXX'));
+}
+
+function histPanel() {
+  let h = `<h1>Version history</h1><p class="lead">Every Publish is saved. Load an old version, check it in the preview, then Publish to bring it back.</p>`;
+  if (!hist) return h + '<p class="lead">Loading...</p>';
+  if (!hist.length) return h + '<div class="ghost">Nothing published from the editor yet. The form is running the version built into the page.</div>';
+  return h + '<div class="card">' + hist.map((v, j) => `<div class="hist"><div><b>Version ${v.version}</b>${v.version === pubVersion ? ' <span class="stat good">live</span>' : ''}<small>${esc(new Date(v.savedAt).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}))} &middot; ${v.config.fields.length} screens, ${v.config.endings.length} endings, ${(v.config.logic || []).length} logic rules</small></div><button class="btn sm" type="button" data-a="hist-load" data-j="${j}">Load this version</button></div>`).join('') + '</div>';
+}
+async function loadHist() {
+  try { const r = await get('a=history'); hist = r.ok ? r.versions : []; } catch (e) { hist = []; }
+  if (sel.k === 'history') renderMain();
+}
+
+/* ---------- edits ---------- */
+function blank(type) {
+  const b = {id: rid('q_'), type, title: 'New question'};
+  if (type === 'choice') b.choices = ['Option 1', 'Option 2'];
+  if (type === 'scale') Object.assign(b, {min: 1, max: 10, left: '', right: ''});
+  if (type === 'file') Object.assign(b, {accept: 'image/*', maxFiles: 3});
+  if (type === 'statement') Object.assign(b, {title: 'A quick note before the next part', button: 'Continue'});
+  if (type === 'contact') Object.assign(b, {title: 'Contact Info', fields: [
+    {id: 'first', role: 'first', label: 'First name', type: 'text', auto: 'given-name', placeholder: 'Jane'},
+    {id: 'last', role: 'last', label: 'Last name', type: 'text', auto: 'family-name', placeholder: 'Smith'},
+    {id: 'phone', role: 'phone', label: 'Phone number', type: 'phone', required: true},
+    {id: 'email', role: 'email', label: 'Email Address', type: 'email', required: true, auto: 'email', placeholder: 'name@example.com'}]});
+  return b;
+}
+function dropRefs(id) {
+  D.logic = D.logic.filter(r => r.after !== id);
+  D.logic.forEach(r => { r.if = (r.if || []).filter(c => c.field !== id); if (r.goto === id) r.goto = ''; });
+  D.logic = D.logic.filter(r => (r.if || []).length);
+  D.score.rules = D.score.rules.filter(r => r.field !== id);
+}
+function addQuestion(type) {
+  if (type === 'contact' && D.fields.some(f => f.type === 'contact')) return toast('You already have a Contact info block.');
+  const at = sel.k === 'q' ? sel.i + 1 : (() => { const c = D.fields.findIndex(f => f.type === 'contact'); return c >= 0 ? c : D.fields.length; })();
+  D.fields.splice(at, 0, blank(type));
+  sel = {k: 'q', i: at}; changed(); renderMain();
+  setTimeout(() => { const el = $('[data-p="fields.' + at + '.title"]'); if (el) { el.focus(); el.select(); } }, 30);
+}
+function menu(anchor, items) {
+  closeMenu();
+  const m = document.createElement('div'); m.className = 'menu'; m.id = 'menu';
+  m.innerHTML = items.map(it => `<button type="button" data-v="${it[0]}"${it[2] ? ' disabled' : ''}>${esc(it[1])}</button>`).join('');
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  m.style.left = Math.min(r.left + scrollX, innerWidth - 240) + 'px'; m.style.top = (r.bottom + scrollY + 6) + 'px';
+  return new Promise(res => { m.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) { closeMenu(); res(b.dataset.v); } }; });
+}
+function closeMenu() { const m = $('#menu'); if (m) m.remove(); }
+document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('[data-a="q-add"]')) closeMenu(); });
+const move = (arr, a, b) => { const [x] = arr.splice(a, 1); arr.splice(b, 0, x); };
+
+async function act(b) {
+  const a = b.dataset.a, j = +b.dataset.j, n = +b.dataset.n;
+  const f = sel.k === 'q' ? D.fields[sel.i] : null;
+  const endP = sel.k === 'end' ? 'endings.' + sel.i : sel.k === 'dup' ? 'duplicate' : sel.k === 'closed' ? 'closed' : null;
+  const E = endP ? getPath(endP) : null;
+  switch (a) {
+    case 'q-add': {
+      const t = await menu(b, TYPES.map(t => [t[0], t[1], t[0] === 'contact' && D.fields.some(x => x.type === 'contact')]));
+      return addQuestion(t);
+    }
+    case 'q-up': move(D.fields, sel.i, sel.i - 1); sel.i--; break;
+    case 'q-dn': move(D.fields, sel.i, sel.i + 1); sel.i++; break;
+    case 'q-dup': { const c = clone(f); c.id = rid('q_'); D.fields.splice(sel.i + 1, 0, c); sel.i++; break; }
+    case 'q-del':
+      if (!confirm(`Delete "${f.title}"? Logic and scoring that use it get removed too.`)) return;
+      dropRefs(f.id); if (f.type === 'contact') (f.fields || []).forEach(s => dropRefs(s.id));
+      D.fields.splice(sel.i, 1); sel = D.fields.length ? {k: 'q', i: Math.min(sel.i, D.fields.length - 1)} : {k: 'welcome'}; break;
+    case 'ch-add': f.choices.push('Option ' + (f.choices.length + 1)); break;
+    case 'ch-del': {
+      const old = f.choices[j]; f.choices.splice(j, 1);
+      D.logic.forEach(r => { r.if = (r.if || []).filter(c => !(c.field === f.id && c.value === old)); });
+      D.logic = D.logic.filter(r => (r.if || []).length); D.score.rules = D.score.rules.filter(r => !(r.field === f.id && r.value === old)); break;
+    }
+    case 'ch-up': move(f.choices, j, j - 1); break;
+    case 'ch-dn': move(f.choices, j, j + 1); break;
+    case 'end-add': D.endings.push({id: rid('end_'), title: 'New ending', desc: '', buttons: []}); sel = {k: 'end', i: D.endings.length - 1}; break;
+    case 'end-up': move(D.endings, sel.i, sel.i - 1); sel.i--; break;
+    case 'end-dn': move(D.endings, sel.i, sel.i + 1); sel.i++; break;
+    case 'end-del': {
+      const e = D.endings[sel.i];
+      if (!confirm(`Delete the "${e.title}" ending?`)) return;
+      D.logic.forEach(r => { if (r.ending === e.id) r.ending = ''; });
+      D.endings.splice(sel.i, 1); sel = {k: 'end', i: Math.max(0, sel.i - 1)}; break;
+    }
+    case 'btn-add': (E.buttons = E.buttons || []).push({label: 'DM me on Instagram', href: 'https://ig.me/m/libroialiftscoaching'}); break;
+    case 'btn-del': E.buttons.splice(j, 1); break;
+    case 'rule-add': case 'rule-add-here': {
+      const after = a === 'rule-add-here' ? f.id : (ansFields()[0] || D.fields[0]).id;
+      const cf = condFields().find(x => x.id === after);
+      D.logic.push({after, if: [{field: cf ? after : '', op: 'is', value: ''}], goto: '', ending: ''});
+      sel = {k: 'logic'}; break;
+    }
+    case 'rule-del': D.logic.splice(n, 1); break;
+    case 'rule-up': move(D.logic, n, n - 1); break;
+    case 'cond-add': { const r = D.logic[n]; (r.if = r.if || []).push({field: r.after, op: 'is', value: ''}); break; }
+    case 'cond-del': D.logic[n].if.splice(j, 1); break;
+    case 'score-add': D.score.rules.push({field: (ansFields()[0] || {}).id || '', answered: true, pts: 10}); break;
+    case 'score-del': D.score.rules.splice(j, 1); break;
+    case 'tag-add': D.score.tags.push({tag: 'New tag', min: 0}); break;
+    case 'tag-del': D.score.tags.splice(j, 1); break;
+    case 'hist-load':
+      if (dirty() && !confirm('Replace your unpublished changes with this version?')) return;
+      D = clone(hist[j].config); fill(D); sel = {k: 'history'}; toast(`Loaded version ${hist[j].version}. Hit Publish to make it live.`); break;
+    case 'srv-save': return saveServer(b);
+    default: return;
+  }
+  changed(); renderMain();
+}
+async function saveServer(b) {
+  const values = {};
+  $$('[data-s]').forEach(el => { values[el.dataset.s] = el.value; });
+  const nk = String(values['Dashboard key'] || '').trim();
+  if (nk.length < 6) return toast('Dashboard key needs at least 6 characters.');
+  b.disabled = true; b.textContent = 'Saving...';
+  try {
+    const r = await post({a: 'saveSettings', values});
+    if (!r.ok) throw new Error(r.error);
+    if (nk !== key()) ls.set(KK, nk);
+    const st = await get('a=settings'); if (st.ok) server = st;
+    toast('Settings saved to your Sheet.');
+  } catch (e) { toast("Couldn't save settings. Try again."); }
+  b.disabled = false; b.textContent = 'Save settings';
+}
+
+/* ---------- events ---------- */
+$('#side').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  const b = e.target.closest('[data-a]'); if (b) act(b);
+});
+$('#jump').onchange = e => go(e.target.value);
+const main = $('#main');
+main.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  const b = e.target.closest('button[data-a]'); if (b) act(b);
+});
+function readVal(el) {
+  const t = el.dataset.t;
+  if (t === 'bool') return el.checked;
+  if (t === 'num') return el.value === '' ? undefined : Number(el.value);
+  if (t === 'csv') return el.value.split(',').map(x => x.trim()).filter(Boolean);
+  return el.value;
+}
+main.addEventListener('input', e => {
+  const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'SELECT' || el.type === 'checkbox') return;
+  setPath(el.dataset.p, readVal(el)); changed({noSide: !/\.title$/.test(el.dataset.p)});
+});
+main.addEventListener('focusin', e => { const el = e.target.closest('[data-choice]'); if (el) el.dataset.old = el.value; });
+main.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.choice != null && el.dataset.old != null && el.dataset.old !== el.value) {
+    // Renamed an answer option: keep logic and scoring that point at it working.
+    const f = D.fields[sel.i], old = el.dataset.old, nu = el.value;
+    D.logic.forEach(r => (r.if || []).forEach(c => { if (c.field === f.id && c.value === old) c.value = nu; }));
+    D.score.rules.forEach(r => { if (r.field === f.id && r.value === old) r.value = nu; });
+    el.dataset.old = nu; changed({noSide: true});
+  }
+  if (el.dataset.aChange === 'q-type') {
+    const f = D.fields[sel.i], t = el.value, b = blank(t);
+    Object.keys(b).forEach(k => { if (!['id', 'title'].includes(k) && f[k] == null) f[k] = b[k]; });
+    if (t === 'contact') f.fields = b.fields;
+    f.type = t; changed(); return renderMain();
+  }
+  if (el.dataset.aChange === 'cal-toggle') {
+    const p = sel.k === 'end' ? 'endings.' + sel.i : 'duplicate';
+    setPath(p + '.calendly', el.checked ? (D.endings.map(x => x.calendly).find(Boolean) || DEF_CAL) : undefined);
+    changed(); return renderMain();
+  }
+  if (el.dataset.aChange === 'score-op') {
+    const r = D.score.rules[+el.dataset.j];
+    if (el.value === 'answered') { r.answered = true; delete r.op; delete r.value; } else { delete r.answered; r.op = el.value; if (r.value == null) r.value = ''; }
+    changed(); return renderMain();
+  }
+  if (!el.dataset.p || !(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'number')) return;
+  setPath(el.dataset.p, readVal(el));
+  if (/\.field$/.test(el.dataset.p) && /^logic\.\d+\.if\.\d+/.test(el.dataset.p)) setPath(el.dataset.p.replace(/field$/, 'value'), '');
+  changed(); if (el.dataset.rr) renderMain();
+});
+
+/* ---------- publish ---------- */
+function normalize(c) {
+  c.fields.forEach(f => {
+    if (f.choices) f.choices = f.choices.map(x => String(x).trim()).filter(Boolean);
+    ['desc', 'short', 'placeholder', 'button'].forEach(k => { if (f[k] === '') delete f[k]; });
+    if (f.type !== 'choice') delete f.multi;
+  });
+  c.endings.forEach(e => { if (e.buttons) e.buttons = e.buttons.filter(b => String(b.label || '').trim()); if (e.redirect === '') delete e.redirect; });
+  c.logic = c.logic.map(r => Object.assign({}, r, {if: (r.if || []).filter(x => x.field)})).filter(r => r.if.length && (r.goto || r.ending));
+}
+function validate(c) {
+  const e = [], ids = new Set(), all = new Set(condFields().map(x => x.id));
+  if (!c.fields.length) e.push('Add at least one question.');
+  c.fields.forEach((f, i) => {
+    const nm = `Screen ${i + 1} ("${String(f.title || '').slice(0, 40)}")`;
+    if (!f.id || ids.has(f.id)) e.push(`${nm} has a duplicate id.`); ids.add(f.id);
+    if (!String(f.title || '').trim()) e.push(`Screen ${i + 1} needs text.`);
+    if (f.type === 'choice' && !(f.choices || []).length) e.push(`${nm} needs at least one answer option.`);
+    if (f.type === 'choice' && new Set(f.choices).size !== f.choices.length) e.push(`${nm} has two options with the same text.`);
+    if (f.type === 'scale' && !(Number(f.max) > Number(f.min))) e.push(`${nm}: highest number has to be bigger than the lowest.`);
+  });
+  if (c.fields.filter(f => f.type === 'contact').length > 1) e.push('Only one Contact info block is allowed.');
+  if (!c.endings.length) e.push('Add at least one ending.');
+  c.endings.concat([c.duplicate]).forEach(x => { if (x && x.calendly && !/^https:\/\/([\w-]+\.)?calendly\.com\//i.test(x.calendly)) e.push(`"${x.title}" has a booking link that isn't a calendly.com link.`); });
+  c.logic.forEach((r, n) => {
+    const ai = c.fields.findIndex(f => f.id === r.after);
+    if (ai < 0) e.push(`Logic rule ${n + 1} starts after a question that no longer exists.`);
+    r.if.forEach(x => { if (!all.has(x.field)) e.push(`Logic rule ${n + 1} checks a question that no longer exists.`); });
+    if (r.goto && r.goto !== 'end' && c.fields.findIndex(f => f.id === r.goto) <= ai) e.push(`Logic rule ${n + 1} jumps backwards. It can only jump to a later question.`);
+    if (r.ending && !c.endings.some(x => x.id === r.ending)) e.push(`Logic rule ${n + 1} points at an ending that no longer exists.`);
+  });
+  c.score.rules.forEach((r, n) => { if (!all.has(r.field)) e.push(`Lead scoring row ${n + 1} needs a question.`); });
+  return e;
+}
+$('#pub').onclick = async () => {
+  const c = clone(D); normalize(c);
+  errs = validate(c); renderMain();
+  if (errs.length) { status('Fix the issues first', 'bad'); scrollTo(0, 0); return; }
+  const b = $('#pub'); b.disabled = true; status('Publishing...');
+  try {
+    const r = await post({a: 'saveConfig', config: c, note: 'Published from the editor'});
+    if (!r.ok) throw new Error(r.error || 'error');
+    D = c; published = clone(c); pubVersion = r.version; hist = null;
+    ls.set(DRAFTK, JSON.stringify(D));
+    renderAll(); toast(`Published. Version ${r.version} is live now.`);
+  } catch (e) { status("Couldn't publish. Try again.", 'bad'); b.disabled = false; }
+};
+window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- preview ---------- */
+let pvT;
+function atParam() {
+  if (sel.k === 'q' && D.fields[sel.i]) return D.fields[sel.i].id;
+  if (sel.k === 'end' && D.endings[sel.i]) return 'end:' + D.endings[sel.i].id;
+  if (sel.k === 'dup') return 'end:__dup';
+  if (sel.k === 'closed') return 'end:__closed';
+  return 'welcome';
+}
+function reloadPreview(now) {
+  const url = () => '../?preview=1&at=' + encodeURIComponent(atParam()) + '&r=' + Date.now();
+  $('#pvBtn').href = '../?preview=1&at=' + encodeURIComponent(atParam());
+  clearTimeout(pvT);
+  pvT = setTimeout(() => {
+    ls.set(DRAFTK, JSON.stringify(D));
+    if (getComputedStyle($('#pvw')).display !== 'none') $('#pvf').src = url();
+  }, now ? 0 : 700);
+}
+$('#pvReload').onclick = () => reloadPreview(true);
+$('#pvBtn').addEventListener('click', () => ls.set(DRAFTK, JSON.stringify(D)));
+
+boot();
+})();
+</script>
+</body>
+</html>

@@ -175,11 +175,16 @@ textarea.ti{overflow:hidden;min-height:46px}
 <script>
 (() => {
 'use strict';
-const CFG = JSON.parse(document.getElementById('formcfg').textContent);
+const INLINE = JSON.parse(document.getElementById('formcfg').textContent);
 const EP = String(window.APPLY_ENDPOINT || '').trim();
-const LIVE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(EP) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(EP);
-const KEY = 'apply-v1:' + CFG.id, OUTBOX = 'apply-outbox:' + CFG.id;
-const F = CFG.fields, SET = CFG.settings || {};
+const qs = new URLSearchParams(location.search);
+const PREVIEW = qs.get('preview') === '1';
+const LIVE = !PREVIEW && (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(EP) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(EP));
+const FID = INLINE.id || 'form';
+const KEY = 'apply-v1:' + FID, OUTBOX = 'apply-outbox:' + FID, CFGK = 'apply-cfg:' + FID, DRAFTK = 'apply-draft:' + FID;
+let CFG, F, SET;
+function setCfg(c) { CFG = c; F = c.fields; SET = c.settings || {}; }
+const okCfg = c => !!(c && Array.isArray(c.fields) && c.fields.length && Array.isArray(c.endings) && c.endings.length && c.welcome);
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -204,7 +209,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-const qs = new URLSearchParams(location.search);
+// Which setup to show: your preview draft, else the last published one we saw, else the one built into this page.
+const cachedCfg = store.get(CFGK), draftCfg = PREVIEW ? store.get(DRAFTK) : null;
+setCfg(okCfg(draftCfg) ? draftCfg : (cachedCfg && okCfg(cachedCfg.config) ? cachedCfg.config : INLINE));
 const urlHidden = {};
 (CFG.hidden || []).forEach(k => { const v = qs.get(k); if (v) urlHidden[k] = v.slice(0, 120); });
 const ua = navigator.userAgent || '';
@@ -216,14 +223,20 @@ const META = {
 const newSid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const fresh = () => ({v: 1, sid: newSid(), answers: {}, path: [], t0: 0, done: false, savedAt: Date.now(), hidden: {}});
 
-let S = store.get(KEY);
+let S = PREVIEW ? null : store.get(KEY);
 let resuming = !!(S && S.v === 1 && !S.done && Array.isArray(S.path) && S.path.length && Date.now() - S.savedAt < (SET.resumeDays || 7) * 864e5);
+function remap() { if (Array.isArray(S.pathIds)) S.path = S.pathIds.map(id => F.findIndex(f => f.id === id)).filter(i => i >= 0); if (!S.path.length) { resuming = false; S.path = []; } }
+if (resuming) remap();
 if (!resuming) S = fresh();
 Object.assign(S.hidden, urlHidden);
 Object.keys(S.answers).forEach(k => { if (Array.isArray(S.answers[k])) S.answers[k] = S.answers[k].filter(x => !(x && x.up)); });
 
 let saveT;
-function save() { S.savedAt = Date.now(); clearTimeout(saveT); saveT = setTimeout(() => store.set(KEY, S), 120); }
+function save() {
+  if (PREVIEW) return;
+  S.savedAt = Date.now(); S.pathIds = S.path.map(i => F[i] && F[i].id).filter(Boolean);
+  clearTimeout(saveT); saveT = setTimeout(() => store.set(KEY, S), 120);
+}
 
 function source() {
   const h = S.hidden;
@@ -231,7 +244,7 @@ function source() {
 }
 
 /* ---------- network ---------- */
-function common() { return {form: CFG.id, sid: S.sid, source: source(), device: META.device, app: META.app, ref: META.ref, hidden: S.hidden}; }
+function common() { return {form: FID, sid: S.sid, source: source(), device: META.device, app: META.app, ref: META.ref, hidden: S.hidden}; }
 function send(body) {
   body = Object.assign(common(), body);
   if (!LIVE) { console.info('[apply preview]', body.a, body); return; }
@@ -255,11 +268,12 @@ async function flushOutbox() {
 
 /* ---------- tracking pixels (optional) ---------- */
 function loadTrackers() {
-  if (SET.metaPixel) {
+  if (PREVIEW) return;
+  if (SET.metaPixel && /^\d{5,20}$/.test(String(SET.metaPixel))) {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', SET.metaPixel); fbq('track', 'PageView');
   }
-  if (SET.ga4) {
+  if (SET.ga4 && /^G-[A-Z0-9]{4,20}$/i.test(String(SET.ga4))) {
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(SET.ga4); document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', SET.ga4);
   }
@@ -535,7 +549,7 @@ async function submit() {
   const ok = $('#ok'), label = ok ? ok.innerHTML : '';
   if (ok) { ok.classList.add('busy'); ok.textContent = 'Submitting...'; }
   const sc = score(), ending = pickEnding(), endCfg = CFG.endings.find(x => x.id === ending) || CFG.endings[0];
-  const payload = {a: 'submit', answers: packAnswers(), contact: packContact(), score: sc.score, tag: sc.tag, ending, followUp: !!endCfg.followUp, t: Date.now() - (S.t0 || Date.now()), hp: ($('#hp') || {}).value || ''};
+  const payload = {a: 'submit', answers: packAnswers(), contact: packContact(), score: sc.score, tag: sc.tag, ending, followUp: !!endCfg.followUp, booking: endCfg.calendly || '', t: Date.now() - (S.t0 || Date.now()), hp: ($('#hp') || {}).value || ''};
   let res = null;
   for (let k = 0; k < 3 && !res; k++) { try { res = await call(payload); } catch (e) { await sleep(900 * (k + 1)); } }
   busy = false;
@@ -562,21 +576,24 @@ function calUrl(base, inline) {
   if (inline) { u.searchParams.set('embed_domain', location.hostname || 'localhost'); u.searchParams.set('embed_type', 'Inline'); u.searchParams.set('hide_gdpr_banner', '1'); }
   return u.toString();
 }
+const safeHref = h => { h = String(h || '').trim(); return /^(https?:\/\/|mailto:|tel:|\.\.?\/|\/|#)/i.test(h) ? h : '#'; };
+const okCal = u => /^https:\/\/([\w-]+\.)?calendly\.com\//i.test(String(u || ''));
 function endHtml(e) {
   let h = `<div class="q end"><h2 class="et">${pipe(e.title)}</h2>${e.desc ? `<p class="ed">${pipe(e.desc)}</p>` : ''}`;
-  if (e.calendly) h += `<div class="cal"><iframe id="calf" title="Book your call" src="${esc(calUrl(e.calendly, true))}"></iframe></div><p class="calx">Calendar not loading? <a href="${esc(calUrl(e.calendly))}" target="_blank" rel="noopener">Open it here</a>.</p>`;
-  if (e.buttons) h += '<div class="ebtns">' + e.buttons.map((b, k) => `<a class="btn ${k ? 'big' : 'pri'}" href="${esc(b.href)}"${/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('') + '</div>';
+  if (okCal(e.calendly)) h += `<div class="cal"><iframe id="calf" title="Book your call" src="${esc(calUrl(e.calendly, true))}"></iframe></div><p class="calx">Calendar not loading? <a href="${esc(calUrl(e.calendly))}" target="_blank" rel="noopener">Open it here</a>.</p>`;
+  const btns = (e.buttons || []).filter(b => b && b.label);
+  if (btns.length) h += '<div class="ebtns">' + btns.map((b, k) => `<a class="btn ${k ? 'big' : 'pri'}" href="${esc(safeHref(b.href))}"${/^https?:/i.test(b.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('') + '</div>';
   return h + '</div>';
 }
 function showEnd(id) {
   cur = 'end'; progress(); qnav.hidden = true;
-  const e = id === '__dup' ? CFG.duplicate : (CFG.endings.find(x => x.id === id) || CFG.endings[0]);
+  const e = id === '__dup' ? (CFG.duplicate || CFG.endings[0]) : (CFG.endings.find(x => x.id === id) || CFG.endings[0]);
   paint(endHtml(e), 1);
-  if (e.redirect) setTimeout(() => { location.href = e.redirect; }, e.redirectDelay || 2500);
+  if (e.redirect && /^https?:\/\//i.test(e.redirect) && !PREVIEW) setTimeout(() => { location.href = e.redirect; }, e.redirectDelay || 2500);
 }
 function closed(msg) {
   cur = 'end'; progress(); qnav.hidden = true; bar.style.width = '0';
-  const e = Object.assign({}, CFG.closed); if (msg) e.desc = msg;
+  const e = Object.assign({title: 'Applications are closed right now'}, CFG.closed); if (msg) e.desc = msg;
   paint(endHtml(e), 1);
 }
 
@@ -620,13 +637,30 @@ $('#qdn').onclick = () => next();
 /* ---------- boot ---------- */
 loadTrackers();
 welcome();
-if (!LIVE) $('#pv').hidden = false;
-if (SET.closeAt && Date.now() > new Date(SET.closeAt).getTime()) closed();
+if (PREVIEW) { $('#pv').textContent = 'Preview of your edits. Answers are not saved.'; $('#pv').hidden = false; }
+else if (!LIVE) $('#pv').hidden = false;
+if (!PREVIEW && SET.closeAt && Date.now() > new Date(SET.closeAt).getTime()) closed();
+if (PREVIEW) {
+  const at = qs.get('at') || '';
+  if (at.indexOf('end:') === 0) { const id = at.slice(4); if (id === '__closed') closed(); else showEnd(id); }
+  else if (at && at !== 'welcome') { const i = idx(at); if (i >= 0) { S.t0 = Date.now(); S.path = [i]; show(i, 1); } }
+}
 send({a: 'open'});
 flushOutbox();
 if (LIVE) {
-  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
-  fetch(EP + '?a=status&form=' + encodeURIComponent(CFG.id), {signal: ctl.signal}).then(r => r.json()).then(r => { if (r && r.open === false && cur === -1) closed(r.msg); }).catch(() => {});
+  const get = (q, ms) => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), ms); return fetch(EP + '?' + q, {signal: ctl.signal}).then(r => r.json()); };
+  // Pick up anything you published from the editor.
+  get('a=config', 10000).then(r => {
+    if (!r || !r.ok) return;
+    const want = okCfg(r.config) ? r.config : INLINE;
+    if (okCfg(r.config)) store.set(CFGK, {version: r.version, config: r.config}); else store.del(CFGK);
+    if (JSON.stringify(want) !== JSON.stringify(CFG) && cur === -1) {
+      setCfg(want);
+      if (resuming) remap();
+      welcome();
+    }
+  }).catch(() => {});
+  get('a=status&form=' + encodeURIComponent(FID), 8000).then(r => { if (r && r.open === false && cur === -1) closed(r.msg); }).catch(() => {});
 }
 window.__apply = {get state() { return S; }, get cur() { return cur; }};
 })();
